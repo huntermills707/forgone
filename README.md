@@ -29,6 +29,10 @@ Statistics adds one concern: a plan changed after seeing the results can be bent
 
 OpenSpec isn't required. If your project uses it, the skill includes an OpenSpec schema that makes each amendment a change with its own tasks.
 
+## Does it help?
+
+In a [test](evaluation/) with 48 fresh agents on simulated data, 21 of 24 agents using the skill found the main flaw in their data and dealt with it, against 8 of 24 without it. Smaller models gained more than Opus. It used 2 to 3 times the tokens, and the final intervals contained the truth about equally often either way.
+
 ## Scope
 
 It is for inference: estimating an effect or testing a hypothesis. It doesn't cover predictive modeling, or designing a new study (sample size, randomization). It works in any language: Claude writes the code from the current documentation. The rules are instructions, not enforced guarantees.
@@ -59,6 +63,7 @@ Then ask for what you need, such as "Help me plan an analysis of whether coachin
 | `analysis-spec/references/plots/` | 20 diagnostic plots: how to read each, what noise looks like, and how large a departure matters |
 | `analysis-spec.skill` | The same, packaged for upload |
 | [`heart-failure-example/`](heart-failure-example/) | A full study made by an agent using this skill, on simulated patients, compared with the truth |
+| [`evaluation/`](evaluation/) | The test with and without the skill: protocol, data, reports, grades and limits |
 
 After committing a change to `analysis-spec/`, rebuild the package and commit it:
 
