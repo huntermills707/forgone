@@ -87,6 +87,48 @@ def test_hiding_by_a_missing_column_is_refused():
     refused(lambda: p.cli("data", "D2"), "isn't in the file")
 
 
+def outcome_plan(line):
+    return Proj(plan=PLAN.replace("- outcome: sbp6", line))
+
+
+def test_misspelled_outcome_is_refused():
+    for name, says in (("SBP_6", "has a column 'sbp6'"), ("spb6", "isn't a column in any data file")):
+        p = outcome_plan(f"- outcome: {name}")
+        refused(lambda: p.cli("data", "D1"), says)
+        refused(lambda: p.call("load", item="D1"), says)
+        has(p.cli("check", ok=False).splitlines(), says)
+        p.swap()
+        refused(lambda: p.cli("lock", "--approved-by", "T"), says)
+
+
+def test_outcome_must_be_named_before_loading():
+    refused(lambda: outcome_plan("- outcome:").cli("data", "D1"), "List the outcome column")
+    refused(lambda: outcome_plan("- outcome: TODO_column_name").cli("data", "D1"), "isn't a column")
+
+
+def test_outcome_that_code_builds_can_be_declared():
+    p = outcome_plan("- outcome: controlled, sbp6\n- outcome_built: controlled")
+    for rows in seen_both_ways(p, "D1"):
+        assert "sbp6" not in rows[0] and "sbp6_observed" in rows[0]
+    p.lock()
+
+
+def test_outcome_made_of_hidden_rows_needs_no_column():
+    p = with_file("dx.csv", "id,code\n1,W19\n2,I10\n", "- hides: code = W19\n")
+    p.edit("plan.md", "- outcome: sbp6", "- outcome: fall, sbp6")
+    for rows in seen_both_ways(p, "D2"):
+        assert [r["id"] for r in rows] == ["2"]
+
+
+def test_outcome_in_a_file_that_has_not_arrived():
+    p = with_file("later.csv", "id,died\n1,1\n")
+    p.edit("plan.md", "- outcome: sbp6", "- outcome: sbp6, died")
+    (p.d / "data" / "later.csv").unlink()
+    p.lock()
+    p.write("data/later.csv", "id,Died\n1,1\n")
+    refused(lambda: p.cli("data", "D2"), "has a column 'Died'")
+
+
 # ---------- the log notices every change in a result ----------
 def test_changed_interval_is_a_new_result():
     p = locked()

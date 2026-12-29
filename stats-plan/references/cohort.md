@@ -24,6 +24,8 @@ Decide what one row means, then build it in `src/`: one row per person (or per s
 
 **When the outcome is an event in a long file** (a code in a diagnosis list), hiding a column doesn't work. Give the D item `hides: code = W19, W18`. `sp.load()` then leaves those rows out until the plan is locked. A rule that needs them, such as "no fall in the year before", is written now and applied after the lock.
 
+**When your code builds the outcome from columns,** list those columns in `outcome` as well, so they are hidden, and say which name is built: `outcome: died_1y, death_date` with `outcome_built: died_1y`. Otherwise a name that is in no data file is taken for a spelling mistake, and nothing can be loaded or locked.
+
 ## 4. Baseline table
 `sp.baseline(people, by="drug", cols=[...])`, or `sp_baseline()` in R: each group's values, the standardized difference, and what is missing. Every paper needs it.
 

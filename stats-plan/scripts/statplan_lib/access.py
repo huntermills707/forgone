@@ -4,6 +4,7 @@ import csv
 import hashlib
 import math
 import pathlib
+import re
 
 from .store import ACOLS, NA, PlanError, Project, now, write
 
@@ -61,6 +62,63 @@ def _code(v):
     except ValueError:
         return t
     return str(int(x)) if x.is_integer() else str(x)
+
+
+def _like(name):
+    """Died, died and DIED_ are probably meant to be the same column."""
+    return re.sub(r"[\W_]+", "", name.casefold())
+
+
+def _misspelled(item, outcomes, cols):
+    """Columns that differ from an outcome's name only in capitals, spaces or punctuation, so they wouldn't be hidden."""
+    return [
+        f"{item} has a column '{c}', but `outcome` says '{o}', so it wouldn't be hidden. Write the name exactly as in the file. If both are meant, list both."
+        for o in outcomes
+        for c in cols
+        if o not in cols and c not in outcomes and _like(o) and _like(o) == _like(c)
+    ]
+
+
+def _columns(path):
+    """The column names of a data file, or None if they can't be read."""
+    try:
+        if path.suffix.lower() in (".csv", ".tsv", ".txt"):
+            with open(path, newline="", encoding="utf-8-sig", errors="replace") as f:
+                return next(csv.reader(f, delimiter=separator(path)), [])
+        return [str(c) for c in read_file(path).columns]
+    except Exception:  # not here yet, or pandas can't open it: reading it for the analysis will say why
+        return None
+
+
+def outcome_names(root, head, items):
+    """Outcome names that hide nothing. Returns (misspelled, found nowhere), as sentences."""
+    outcomes = [c.strip() for c in head.get("outcome", "").split(",") if c.strip()]
+    built = {c.strip() for c in head.get("outcome_built", "").split(",")}
+    D = {k: d for k, d in items.items() if k[0] == "D" and d.get("file") and "TODO" not in d["file"]}
+    cols = {k: _columns(root / d["file"]) for k, d in D.items()}
+    near = [t for k, c in cols.items() if c for t in _misspelled(k, outcomes, c)]
+    if not cols or None in cols.values() or any("=" in d.get("hides", "") for d in D.values()):
+        return near, []  # it may be in a file that can't be read yet, or be made of the rows that are hidden
+    known = {c for v in cols.values() for c in v}
+    return near, [
+        f"`outcome` lists '{o}', which isn't a column in any data file, so nothing is hidden for it. Correct the name. If your code builds it, add `- outcome_built: {o}`, and list the columns it is built from in `outcome` too."
+        for o in outcomes
+        if o not in known | built and not any(f"'{o}'" in t for t in near)
+    ]
+
+
+def _need_outcome_names(P, item, cols):
+    """Refuse to show data while a wrong outcome name would leave the outcome in plain sight."""
+    bad = _misspelled(item, P.outcomes, cols)
+    if not bad and not P.version:
+        if not P.outcomes:
+            raise PlanError(
+                "List the outcome column(s) in `- outcome:` in plan.md first, so they can be hidden."
+            )
+        if not set(P.outcomes) <= set(cols):
+            bad = outcome_names(P.root, P.head, P.items)[1]
+    if bad:
+        raise PlanError(" ".join(bad))
 
 
 def _log_access(P, item, outcome, why, sha):
@@ -129,6 +187,7 @@ def load(item, outcome=False, why="", part=None):
     With an exploration split, part="explore" gives that part with its outcome at any time, and outcome=True gives only the rest."""
     P = Project()
     df, sha = _read(P, item)
+    _need_outcome_names(P, item, [str(c) for c in df.columns])
     has = [c for c in P.outcomes if c in df]
     sp0 = P.split()
     hd = _hides(P, item)
@@ -236,6 +295,7 @@ def write_data(item, outcome=False, why="", explore=False, out=None, blank_missi
     blank_missing: write NA, NaN and a lone dot as empty cells, for software that would otherwise read the column as text."""
     P = Project()
     cols, R, sha = _table(P, item)
+    _need_outcome_names(P, item, cols)
     has = [c for c in P.outcomes if c in cols]
     sp_ = P.split()
     part = "explore" if explore else None

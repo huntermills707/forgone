@@ -6,6 +6,7 @@ import math
 import pathlib
 import re
 
+from .access import outcome_names
 from .causes import _arrows, _at, _causes, _sequence, _sequence_notes
 from .log import _full, number_problems
 from .methods import standing, _slot, _threshold, _uses, base_of, method_of, resolve, validation
@@ -63,6 +64,15 @@ def problems(P, final=False):
         )
     if not head.get("outcome"):
         bad.append("plan.md: list the outcome column(s) in `- outcome:`, so they can be hidden.")
+    elif "TODO" in head["outcome"]:
+        bad.append("plan.md: `outcome` still says TODO.")
+    else:
+        near, nowhere = outcome_names(P.root, head, items)
+        bad += ["plan.md: " + t for t in near]
+        if P.version:  # the lock has already been passed, so this can't be a condition for it
+            warn += nowhere
+        else:
+            bad += ["plan.md: " + t for t in nowhere]
     bad += [f"plan.md: {k} is defined twice." for k in dup]
     for k, d in items.items():
         for f in NEED[k[0]]:

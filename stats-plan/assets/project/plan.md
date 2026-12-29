@@ -2,6 +2,9 @@
 
 - track: inference
 - outcome: TODO_column_name
+<!-- Every outcome column, spelled exactly as in the data files, so it can be hidden. If your code builds the outcome, also list the columns it is built from, and add:
+- outcome_built: its_name
+-->
 - alpha: 0.05
 - language: python
 - mode: TODO review (a person approves the plan) or autonomous
