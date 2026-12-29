@@ -68,3 +68,7 @@ The R and Julia tests are skipped if those programs aren't installed. The R test
 ```sh
 git archive --format=zip -o stats-plan.skill HEAD stats-plan
 ```
+
+## License
+
+[MIT](LICENSE)
