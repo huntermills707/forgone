@@ -1,5 +1,0 @@
----
-pagetitle: Amendments
----
-
-{{< include amendments.md >}}

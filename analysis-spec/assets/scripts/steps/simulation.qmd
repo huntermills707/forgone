@@ -1,9 +1,0 @@
----
-title: "Fake-data tests"
----
-
-Code: `src/TODO`. It builds data like the real ones with a known effect, runs the planned analysis on each, saves one row per run (estimate, standard error) and records it with `log_simulation`. Then the same with no effect.
-
-## M1
-
-TODO what was made difficult on purpose, and what the test showed
