@@ -20,6 +20,8 @@ n is the number of **events**, which is the number of points. Censored subjects 
 | 500 | 0.2 | 0.35 |
 | 5000 | 0.06 | 0.11 |
 
+The limits are for a smoother using about two thirds of the points. With half of them, they are 10-20% higher.
+
 This is for noise only. Size is judged on the beta scale. Flexible splines wobble somewhat more than the table.
 
 ## Size

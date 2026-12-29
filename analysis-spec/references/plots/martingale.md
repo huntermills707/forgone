@@ -18,6 +18,8 @@ Then, over the middle 90% of x, draw the best straight line through the smoother
 | 500 | 0.2 | 0.35 |
 | 5000 | 0.06 | 0.11 |
 
+The limits are for a smoother using about two thirds of the points. With half of them, they are 10-20% higher.
+
 ## Size
 Under 0.3 small, 0.3–0.8 moderate, over 0.8 large. These cutoffs are lower than for linear models because martingale residuals can't exceed 1, which compresses the shape.
 

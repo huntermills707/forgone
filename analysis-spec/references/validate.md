@@ -59,7 +59,7 @@ A plan's limit can be looser than the guide's *large* only for a reason written 
 | Structure the number doesn't measure: clusters, bands, one odd point | Large samples, where everything looks a little wrong |
 | Small samples, where tests have no power | Many panels, where one of twenty will look odd |
 
-A test's p-value mixes size with sample size, so never decide on it alone: at n = 50 it misses real problems, at n = 50,000 it flags trivial ones.
+A test's p-value mixes size with sample size, so never decide on it alone: at n = 50 it misses real problems, at n = 50,000 it flags trivial ones. In the verdict table it counts only toward "beyond noise", never toward size: a small p-value with a small departure is "holds, noted".
 
 | Plot | Numbers | Usually |
 |---|---|---|

@@ -12,6 +12,7 @@ Write it in the plan when it isn't simply the model's own standard error.
 | Treatment over time | Bootstrap people, or TMLE's own formula: `time-varying` |
 | Few units, or an odd statistic, and **documented** random assignment | Permutation test, shuffling as the lottery did. Groups that merely look alike don't justify it |
 | Several imputed datasets | Rubin's rules, with small-sample degrees of freedom |
+| Imputation **and** a bootstrap | Bootstrap instead of Rubin's rules, not both: resample first, impute afresh in each sample (a few datasets, averaged), and take the interval from the spread across samples. Take the estimate itself from many imputations of the real data |
 | Machine learning for adjustment | The influence function: `models/double-ml.md`. Don't bootstrap it |
 
 ## Bootstrap

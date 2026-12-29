@@ -14,6 +14,6 @@
 
 **Traps**
 - "Responders lived longer" is immortal time bias: they had to live long enough to respond
-- For an answer in time units instead of hazards, use an accelerated failure time model
+- For an answer in time units instead of hazards, plan restricted mean survival time, or use an accelerated failure time model
 - Median survival can't be read if the survival curve never falls to 50%
 - A hazard ratio of 0.5 doesn't mean living twice as long

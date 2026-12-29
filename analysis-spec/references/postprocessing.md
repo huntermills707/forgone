@@ -9,6 +9,7 @@ A coefficient is often not the answer. Decide the reported quantity **first** (t
 | Effect of a realistic change in a numeric exposure | Same, with x = 30 against x = 20. Not "per one unit" when a curve is involved |
 | Effect in a subgroup | Pass only that subgroup's rows. **Compare** groups with a contrast of contrasts, bootstrapped |
 | Survival at a fixed time | Predict curves with everyone exposed and everyone unexposed, average, subtract, then bootstrap |
+| Average time lived up to a fixed time (restricted mean) | Same curves, but subtract the areas under them up to that time |
 | Original units after a log outcome | exp() alone gives geometric means. For ordinary means, use a gamma model (`positive-skewed`), or a smearing correction if the residuals have the same distribution in every group |
 
 **Average over people, or at the average person?** They differ in curved models. Averaging over people is almost always what's meant. A person who is 0.4 female doesn't exist.
