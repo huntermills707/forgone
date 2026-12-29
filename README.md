@@ -2,10 +2,14 @@
 
 A [Claude skill](https://code.claude.com/docs/en/skills) that brings spec-driven design to statistical programming. You develop an idea into a plan, run it, and validate the fitted models by reading diagnostic plots and tests. When an assumption fails, the plan is amended and the analysis runs again.
 
-```
-idea → plan → execute → validate ──holds──→ report
-         ↑                 │
-         └───── amend ←──fails
+```mermaid
+flowchart LR
+    idea([Idea]) --> plan[Plan]
+    plan --> execute[Execute]
+    execute --> validate{Validate}
+    validate -->|holds| report([Report])
+    validate -->|fails| amend[Amend]
+    amend --> plan
 ```
 
 ## The idea
