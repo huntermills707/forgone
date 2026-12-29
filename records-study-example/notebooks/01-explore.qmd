@@ -1,0 +1,26 @@
+---
+title: "Data against the plan"
+---
+
+The fall codes are left out of the diagnoses here.
+
+```{python}
+#| label: setup
+#| code-summary: "Setup"
+import sys, pathlib
+root = next(p for p in [pathlib.Path.cwd(), *pathlib.Path.cwd().parents] if (p / "plan.md").exists())
+sys.path[:0] = [str(root / "tools"), str(root / "src")]
+import statplan as sp, numpy as np, pandas as pd, matplotlib.pyplot as plt
+import build as B, analysis as A
+from IPython.display import Markdown, Image
+```
+
+```{python}
+p, rx, dx = sp.load("D1"), sp.load("D2"), sp.load("D3")
+print(f"{len(p):,} people, {rx.person.nunique():,} with a prescription; {len(rx):,} prescriptions, {rx.duplicated().sum()} exact copies; {len(dx):,} diagnoses without falls, {dx.duplicated().sum()} exact copies")
+first = rx.sort_values("date").groupby("person").first(); print("prescriptions outside a person's records:", int((rx.merge(p, on="person").eval("date < records_from or date > records_to")).sum()))
+```
+
+**Finding:** the files link up, and all dates fall inside each person's records. The few exact copies don't matter: only the first code or prescription is used.
+
+**Decision:** build one row per person, starting at the first prescription (`src/build.py`).

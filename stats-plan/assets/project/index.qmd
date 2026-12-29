@@ -1,0 +1,5 @@
+---
+pagetitle: Plan
+---
+
+{{< include plan.md >}}

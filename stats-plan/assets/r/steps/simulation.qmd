@@ -1,0 +1,33 @@
+---
+title: "Validating the method"
+---
+
+Does the planned model recover a known answer? No real outcomes are needed.
+
+```{r}
+#| label: setup
+#| code-summary: "Setup"
+root <- getwd(); while (!file.exists(file.path(root, "plan.md"))) root <- dirname(root)
+source(file.path(root, "tools/statplan.R")); library(ggplot2); theme_set(theme_minimal())
+```
+
+## Swap test (M1)
+
+One large fake dataset with a strong known effect. It catches flipped signs, swapped groups and wrong scales. Enough for a standard model whose validation is argued.
+
+```{r}
+# d <- simulated data: same columns and coding as the real data, 10 times the rows, a strong effect in a stated direction
+# sp_log_swap_test("M1", truth = , estimate = , se = )
+```
+
+## Fake-data test (M1)
+
+Many datasets shaped like the real one. Needed for bootstraps, several chained steps, small samples and double ML.
+
+```{r}
+set.seed(1)
+# r <- replicate(300, { simulate data shaped like the real data; run M1's whole method exactly as planned; c(estimate, se) })
+# sp_log_simulation("M1", truth = , estimates = r[1, ], ses = r[2, ])
+```
+
+**Decision:** TODO, supports M1

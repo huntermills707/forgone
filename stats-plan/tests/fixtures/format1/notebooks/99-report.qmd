@@ -1,0 +1,18 @@
+# Report
+
+Q1. Coaching lowered pressure.
+
+![](../work/c1.png)
+
+```{python}
+print(sp.results_table())
+```
+```{python}
+print(sp.checks_table())
+```
+```{python}
+print(sp.amendments_table())
+```
+```{python}
+print(sp.disclosures())
+```

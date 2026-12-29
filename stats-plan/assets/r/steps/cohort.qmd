@@ -1,0 +1,34 @@
+---
+title: "Who is in the study"
+---
+
+```{r}
+#| label: setup
+#| code-summary: "Setup"
+root <- getwd(); while (!file.exists(file.path(root, "plan.md"))) root <- dirname(root)
+source(file.path(root, "tools/statplan.R")); library(ggplot2); theme_set(theme_minimal())
+```
+
+## Eligibility
+
+```{r}
+# people <- sp_cohort(sp_load("D1"), list("E1: adults" = function(d) d$age >= 18), id = "person", by = "treated")
+# sp_cohort_table()
+# sp_cohort_figure()
+```
+
+**Reading:** TODO which rule drops most, whether it hits one group more, and who the answer applies to
+
+## Baseline table
+
+```{r}
+# knitr::kable(sp_baseline(people, "treated", c("age", "sex")))
+```
+
+**Reading:** TODO the largest differences, and which are adjusted for
+
+## What causes what
+
+```{r}
+# sp_causes_figure()
+```

@@ -1,0 +1,46 @@
+{
+  "python": {
+    "aliases": ["py", "python3"],
+    "code": [".py", ".ipynb"],
+    "client": ["longitudinal.py"],
+    "templates": "python",
+    "lock": "requirements.lock.txt",
+    "status": "tested, with code for every model class"
+  },
+  "r": {
+    "aliases": [],
+    "code": [".r", ".rmd"],
+    "client": ["statplan.R", "longitudinal.R"],
+    "templates": "r",
+    "lock": "r-versions.txt",
+    "status": "tested, with code for every model class"
+  },
+  "julia": {
+    "aliases": ["jl"],
+    "code": [".jl"],
+    "client": ["statplan.jl"],
+    "templates": "scripts",
+    "start": "julia.jl",
+    "lock": "julia-versions.txt",
+    "versions": ["julia", "--startup-file=no", "--project={root}", "-e", "import Pkg; println(\"julia \", VERSION); for (_, p) in Pkg.dependencies(); p.is_direct_dep && p.version !== nothing && println(p.name, \" \", p.version); end"],
+    "status": "client tested, no model code"
+  },
+  "stata": {
+    "aliases": [],
+    "code": [".do", ".ado", ".mata"],
+    "client": ["statplan.do"],
+    "templates": "scripts",
+    "start": "stata.do",
+    "lock": "stata-versions.txt",
+    "status": "client written from the documentation and NOT run in Stata, no model code"
+  },
+  "sas": {
+    "aliases": [],
+    "code": [".sas"],
+    "client": ["statplan.sas"],
+    "templates": "scripts",
+    "start": "sas.sas",
+    "lock": "sas-versions.txt",
+    "status": "client written from the documentation and NOT run in SAS, no model code"
+  }
+}

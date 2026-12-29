@@ -1,0 +1,8 @@
+pandas
+numpy
+scipy
+statsmodels
+scikit-learn
+# lifelines: survival models. bambi: Bayesian models. Add only if the plan uses them.
+matplotlib
+jupyter

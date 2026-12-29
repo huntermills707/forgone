@@ -1,0 +1,41 @@
+---
+title: "Data against the plan"
+---
+
+Outcome values are hidden here. Each section ends with a decision and the plan item it supports.
+
+```{python}
+#| label: setup
+#| code-summary: "Setup"
+import sys, pathlib
+root = next(p for p in [pathlib.Path.cwd(), *pathlib.Path.cwd().parents] if (p / "plan.md").exists())
+sys.path[:0] = [str(root / "tools"), str(root / "src")]
+import statplan as sp, numpy as np, pandas as pd, matplotlib.pyplot as plt
+```
+
+## Does each source match the plan? (D1)
+
+```{python}
+df = sp.load("D1")
+df.describe(include="all").T
+```
+
+**Finding:** TODO
+
+**Decision:** TODO, supports D1
+
+## What kind of outcome is it? (M1)
+
+```{python}
+sp.outcome_shape("D1")
+```
+
+**Decision:** TODO which model class this supports
+
+## How much is missing, and what is it related to? (I1)
+
+```{python}
+df.isna().mean().sort_values(ascending=False).to_frame("share missing")
+```
+
+**Decision:** TODO nothing to do, complete cases, or imputation, and why

@@ -1,0 +1,9 @@
+---
+title: "Preprocessing"
+---
+
+Code: `src/TODO`. One section for each P item: what was done, and the row counts before and after.
+
+## P1
+
+TODO

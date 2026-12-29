@@ -1,0 +1,10 @@
+- Plan versions approved: version 1 approved by Test; version 2 approved by T.
+- Plan version 2, with 1 amendment(s), 1 of them made after results were seen.
+- 3 fit(s) on real data: 2 confirmatory, 1 sensitivity, 0 exploratory.
+- Confirmatory p-values use Holm adjustment within each family: primary, 1 planned test(s). Exploratory p-values are not adjusted and don't confirm anything.
+- Assumption checks that found a problem: C1 (serious): robust errors.
+- Known about these data beforehand: nothing.
+- How each method was validated: M1 argued: a standard linear model with four hundred independent people and a spline. Swap test W2 pass: truth -20, estimate -20.1 (standard error 0.3); S1 covered by M1's test: identical function with one covariate fewer.
+- **M1's form was repaired after results were seen,** because check C1 failed. The question is the same, so it isn't counted as an extra test. But the form was chosen from these data, which the interval doesn't include, so treat it as somewhat too narrow. Before: -6 (-7.57 to -4.43). After: -5.9 (-7.47 to -4.33).
+- **Q1 against the smallest effect that matters (-3):** M1 gives -7.47 to -4.33, which clears it: the whole interval is at or beyond it.
+- Record `55ccbcd58926`. It changes if the plan, the data, the code or a logged result changes, so a copy of this report can be matched to the project.

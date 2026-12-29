@@ -1,0 +1,7 @@
+# Versions this analysis was run with. Written by statplan.py. Install with: pip install -r requirements.lock.txt
+# python 3.13.13
+numpy==2.6.0
+pandas==3.1.2
+python-dateutil==4.0.0
+scipy==1.18.1
+tzdata==2026.6

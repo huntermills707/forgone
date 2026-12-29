@@ -1,0 +1,8 @@
+id,time,plan_version,kind,item,question,role,spec,scale,n,estimate,se,low,high,p,verdict,plot_reading,number_reading,figure,lean,note,method,explained,key
+W1,2026-12-28T17:24:44-08:00,0,swap,M1,Q1,swap test,"truth -20, estimate -20.1 (standard error 0.3).",,,,,,,,pass,,,,,,561d500e94,,87dda3f4e6f3
+F1,2026-12-28T17:24:44-08:00,1,fit,M1,Q1,confirmatory,fit,mean difference,400,-6.0,0.8,-7.568,-4.432,0.0001,,,,,,,561d500e94,,17fd529d8a01
+K1,2026-12-28T17:24:44-08:00,1,check,C1,Q1,check,"plot serious, numbers serious",,,,,,,,serious,serious: spread widens to the right,"serious: ratio 2.1, noise 1.3",work/c1.png,,robust errors,561d500e94,,cd1e08037ba4
+W2,2026-12-28T17:24:44-08:00,2,swap,M1,Q1,swap test,"truth -20, estimate -20.1 (standard error 0.3).",,,,,,,,pass,,,,,,8398e45880,,59645be0715f
+F2,2026-12-28T17:24:44-08:00,2,fit,M1,Q1,confirmatory,fit,mean difference,400,-5.9,0.8,-7.468,-4.332,0.0001,,,,,,,8398e45880,,26d5f694fa37
+K2,2026-12-28T17:24:44-08:00,2,check,C1,Q1,check,"plot none, numbers none",,,,,,,,none,none: spread widens to the right,"none: ratio 2.1, noise 1.3",work/c1.png,,,8398e45880,,b95e2ad69dd6
+F3,2026-12-28T17:24:44-08:00,2,fit,S1,Q1,sensitivity,fit,mean difference,400,-5.8,1.1,-7.956,-3.644,0.0001,,,,,,,79be195f58,,fa216937b1c0

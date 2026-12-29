@@ -1,0 +1,8 @@
+id,time,plan_version,kind,item,question,role,spec,scale,n,estimate,se,low,high,p,verdict,plot_reading,number_reading,figure,lean,note,method,explained,key
+W1,2026-12-27T03:34:17+00:00,0,swap,M1,Q1,swap test,"truth 0.6931, estimate 0.7005 (standard error 0.024).",,,,,,,,pass,,,,,,eb28c9ef10,,7dd62b2d9465
+F1,2026-12-27T03:34:30+00:00,1,fit,M1,Q1,confirmatory,"first fall within a year, adjusted",log hazard ratio,3140,0.205441,0.105843,-0.00201263,0.412894,0.0522601,,,,,,,eb28c9ef10,,1e8f5c322288
+F2,2026-12-27T03:34:30+00:00,1,fit,S1,Q1,sensitivity,"ear wax as a negative control, adjusted",log hazard ratio,3140,0.0429389,0.108971,-0.170644,0.256522,0.693552,,,,,,,,,bf7e17b0b028
+F3,2026-12-27T03:34:30+00:00,1,fit,S2,Q1,sensitivity,"first fall, unadjusted",log hazard ratio,3140,0.401341,0.104404,0.19671,0.605973,0.000120983,,,,,,,,,63c92ab5251b
+F4,2026-12-27T03:34:30+00:00,1,fit,S3,Q1,sensitivity,"only code W19, adjusted",log hazard ratio,3140,0.271947,0.123669,0.0295564,0.514338,0.0278782,,,,,,,,,9e7d9253d033
+K1,2026-12-27T03:34:38+00:00,1,check,C1,Q1,check,"plot none, numbers none",,,,,,,,none,none: the drug's line stays close to its average all year,"none: drug_a: change in beta over follow-up: 0.283 (HR shifts 1.3x, from beta 0.23 to 0.23) | noise limit 0.924",work/c1.png,,,eb28c9ef10,,192671df79e9
+K2,2026-12-27T03:34:39+00:00,1,check,C2,Q1,check,"plot none, numbers none",,,,,,,,none,none: smoothed line follows the straight line across all ages,none: age: departure from a straight line (residual SDs): 0.0569 | noise limit 0.101,work/c2.png,,,eb28c9ef10,,ca6823865da3

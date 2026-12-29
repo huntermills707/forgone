@@ -1,0 +1,51 @@
+---
+title: "Assumption checks"
+---
+
+
+
+```{python}
+#| label: setup
+#| code-summary: "Setup"
+import sys, pathlib
+root = next(p for p in [pathlib.Path.cwd(), *pathlib.Path.cwd().parents] if (p / "plan.md").exists())
+sys.path[:0] = [str(root / "tools"), str(root / "src")]
+import statplan as sp, numpy as np, pandas as pd, matplotlib.pyplot as plt
+import build as B, analysis as A
+from IPython.display import Markdown, Image
+```
+
+```{python}
+import subprocess
+def dg(tag, *a): subprocess.run([sys.executable, str(root / "tools/diagnose.py"), *a, "--out", str(root / f"work/{tag}")], check=True, capture_output=True); return Image(root / f"work/{tag}.png")
+txt = lambda tag: (root / f"work/{tag}.txt").read_text()
+line = lambda tag, k: next(l for l in txt(tag).splitlines() if k in l).split("| size")[0]
+```
+
+## C1: proportional hazards
+
+```{python}
+dg("c1", "cox", str(root / "work/m1.csv"), "--time", "days", "--event", "event", "--x", "drug_a", *A.ADJUST)
+```
+
+**What the plot shows:** the red line for the drug stays close to its average all year, with no steady rise or fall.
+
+```{python}
+print(txt("c1")); sp.log_check("C1", plot="none", numbers="none", saw="the drug's line stays close to its average all year", measured=line("c1", "drug_a:"), figure="work/c1.png")
+```
+
+**Verdict: no problem.** One hazard ratio is a fair summary of the year.
+
+## C2: shape for age
+
+```{python}
+dg("c2", "form", str(root / "work/m1.csv"), "--resid", "martingale", "--x", "age")
+```
+
+**What the plot shows:** the smoothed line lies along the straight one across all ages.
+
+```{python}
+print(txt("c2")); sp.log_check("C2", plot="none", numbers="none", saw="smoothed line follows the straight line across all ages", measured=line("c2", "age:"), figure="work/c2.png")
+```
+
+**Verdict: no problem.** Age can stay a straight line.

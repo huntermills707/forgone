@@ -1,0 +1,26 @@
+---
+title: "Generating hypotheses"
+---
+
+Uses only the exploration part. Nothing here is a result. Ideas worth testing become H items in the plan.
+
+```{r}
+#| label: setup
+#| code-summary: "Setup"
+root <- getwd(); while (!file.exists(file.path(root, "plan.md"))) root <- dirname(root)
+source(file.path(root, "tools/statplan.R")); library(ggplot2); theme_set(theme_minimal())
+```
+
+```{r}
+ex <- sp_load("D1", part = "explore", why = "look for patterns worth testing")
+```
+
+## Pattern 1
+
+```{r}
+# plot, then: sp_log_fit("H1", estimate = , se = , p = , n = , spec = "", part = "explore")
+```
+
+**What would explain this?** TODO the claim, and the most likely rival explanation
+
+**Decision:** TODO test as Q1, or park it, and why

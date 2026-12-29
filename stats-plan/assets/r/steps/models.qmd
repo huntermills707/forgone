@@ -1,0 +1,29 @@
+---
+title: "Models"
+---
+
+```{r}
+#| label: setup
+#| code-summary: "Setup"
+root <- getwd(); while (!file.exists(file.path(root, "plan.md"))) root <- dirname(root)
+source(file.path(root, "tools/statplan.R")); library(ggplot2); theme_set(theme_minimal())
+```
+
+## M1
+
+```{r}
+# df <- sp_load("D1", outcome = TRUE, why = "fit M1")
+# sp_log_fit("M1", estimate = , se = , p = , n = , spec = "", scale = "")
+```
+
+## Sensitivity (S1)
+
+```{r}
+# sp_log_fit("S1", ...)
+```
+
+## Unplanned
+
+```{r}
+# sp_log_fit(NULL, question = "Q1", ..., note = "what prompted this")
+```

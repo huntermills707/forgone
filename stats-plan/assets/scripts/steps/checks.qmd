@@ -1,0 +1,17 @@
+---
+title: "Assumption checks"
+---
+
+Code: `src/TODO`. It exports outcome, fitted values and predictors to `work/`, and `tools/diagnose.py` draws and measures.
+
+## C1: TODO assumption
+
+<!-- Show the figure: ![What to look for](../work/c1.png) -->
+
+**What the plot shows:** TODO shape, where, and whether it looks like noise
+
+**What the numbers say:** TODO the size, against noise
+
+**Verdict and decision:** TODO which reading decided, and what changes
+
+{{< include ../work/sections/checks_table.md >}}

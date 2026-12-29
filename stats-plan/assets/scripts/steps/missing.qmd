@@ -1,0 +1,9 @@
+---
+title: "Missing data"
+---
+
+Code: `src/TODO`. Columns ending in `_observed` show where the outcome is missing, before it is opened.
+
+## I1
+
+TODO how much is missing, in whom, and what that means for the method

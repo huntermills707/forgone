@@ -1,0 +1,22 @@
+---
+title: "Preparing the analysis data"
+---
+
+One section per P item. Reusable code goes in `src/`.
+
+```{r}
+#| label: setup
+#| code-summary: "Setup"
+root <- getwd(); while (!file.exists(file.path(root, "plan.md"))) root <- dirname(root)
+source(file.path(root, "tools/statplan.R")); library(ggplot2); theme_set(theme_minimal())
+```
+
+## P1: TODO
+
+```{r}
+df <- sp_load("D1")
+```
+
+**Rows before and after:** TODO
+
+**Why this choice:** TODO, supports P1

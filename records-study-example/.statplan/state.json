@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "exploratory": [],
+ "amended": [],
+ "tests": {
+  "M1": "main"
+ },
+ "corrected": {},
+ "log": {
+  "W1": "7e2c4e25ca0324be",
+  "F1": "cec0f61373733fcf",
+  "F2": "7a1946d29d413736",
+  "F3": "c30d6cde650a55f2",
+  "F4": "3107b48a50546663",
+  "K1": "34d950c6dc7b4bdd",
+  "K2": "8af8263274770c38"
+ },
+ "split": null,
+ "signed": {
+  "1": "agent, no human approval. Self-review: Checked that everyone starts at the same moment, and that nothing after the start is used to choose or describe people. Weakest point: frailty is not recorded and likely affects both the choice of drug and falls, so a negative control and an E-value are planned."
+ },
+ "locked": "2026-12-27T03:34:19+00:00",
+ "seen_at_lock": "predictors"
+}

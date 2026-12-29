@@ -1,0 +1,9 @@
+---
+title: "Hypotheses"
+---
+
+What the exploration part suggested, or what theory says, and what was decided about each. Fits on the exploration part are logged with `part=explore`.
+
+## H1
+
+TODO what was seen or argued, the rival explanation, and the decision

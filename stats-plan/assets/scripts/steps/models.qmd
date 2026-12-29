@@ -1,0 +1,11 @@
+---
+title: "Models"
+---
+
+Code: `src/TODO`. Every fit is recorded with `log_fit`, including the ones that gave no answer (`error=`).
+
+{{< include ../work/sections/results_table.md >}}
+
+## M1
+
+TODO what the estimate means, in units someone can act on

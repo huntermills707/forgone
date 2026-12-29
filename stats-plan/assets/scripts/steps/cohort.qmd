@@ -1,0 +1,9 @@
+---
+title: "Who is in the study"
+---
+
+Code: `src/TODO`. It applies the plan's rules in order, writes the count left after each to a CSV file with columns `step` and `left` (the first row is everyone), and records it with `log_cohort`.
+
+{{< include ../work/sections/cohort_table.md >}}
+
+**What this means for who the answer applies to:** TODO

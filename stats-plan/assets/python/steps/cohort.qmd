@@ -1,0 +1,36 @@
+---
+title: "Who is in the study"
+---
+
+```{python}
+#| label: setup
+#| code-summary: "Setup"
+import sys, pathlib
+root = next(p for p in [pathlib.Path.cwd(), *pathlib.Path.cwd().parents] if (p / "plan.md").exists())
+sys.path[:0] = [str(root / "tools"), str(root / "src")]
+import statplan as sp, numpy as np, pandas as pd, matplotlib.pyplot as plt
+```
+
+## Eligibility
+
+```{python}
+# people = sp.cohort(sp.load("D1"), [("E1: adults", lambda d: d.age >= 18)], id="person", by="treated")
+# from IPython.display import Markdown, Image; Markdown(sp.cohort_table())
+# Image(sp.cohort_figure())
+```
+
+**Reading:** TODO which rule drops most, whether it hits one group more, and who the answer applies to
+
+## Baseline table
+
+```{python}
+# sp.baseline(people, by="treated", cols=["age", "sex"])
+```
+
+**Reading:** TODO the largest differences, and which are adjusted for
+
+## What causes what
+
+```{python}
+# Image(sp.causes_figure())
+```

@@ -1,0 +1,46 @@
+---
+title: "Who is in the study"
+---
+
+
+
+```{python}
+#| label: setup
+#| code-summary: "Setup"
+import sys, pathlib
+root = next(p for p in [pathlib.Path.cwd(), *pathlib.Path.cwd().parents] if (p / "plan.md").exists())
+sys.path[:0] = [str(root / "tools"), str(root / "src")]
+import statplan as sp, numpy as np, pandas as pd, matplotlib.pyplot as plt
+import build as B, analysis as A
+from IPython.display import Markdown, Image
+```
+
+## Eligibility
+
+```{python}
+raw = B.people(sp.load("D1"), sp.load("D2"), sp.load("D3")); full = sp.load("D3", outcome=True, why="apply E4 and build the outcome") if sp.Project().version else None
+rules = B.RULES + ([("E4: no fall in the year before", lambda d: ~B.fell_before(d, full))] if full is not None else [])
+people = sp.cohort(raw, rules, id="person", by="drug"); Image(sp.cohort_figure())
+```
+
+```{python}
+Markdown(sp.cohort_table())
+```
+
+**Reading:** needing a year of records (E2) drops the most. The answer applies to people with at least a year of contact before starting, not to newcomers. No rule hits one drug much harder than the other.
+
+## Baseline table
+
+```{python}
+sp.baseline(people, by="drug", cols=["age", "sex", "diabetes", "osteoporosis", "hypertension", "history_days"])
+```
+
+**Reading:** people starting A are older, and more often have diabetes or osteoporosis. All of these are adjusted for. Frailty isn't recorded, and probably differs too.
+
+## What causes what
+
+```{python}
+Image(sp.causes_figure())
+```
+
+**Reading:** adjusting for the recorded causes closes every path except those through frailty (dashed). That is the main weakness, so S1 looks for its trace, and the report says how strong it would have to be.

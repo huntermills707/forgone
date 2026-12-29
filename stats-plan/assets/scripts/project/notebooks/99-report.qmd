@@ -1,0 +1,29 @@
+---
+title: "Report"
+---
+
+<!-- Numbers in sentences: {{< var fit.M1 >}} gives the logged estimate and interval, always up to date. -->
+
+## Answers
+
+TODO one short paragraph per confirmatory question (Q1): the estimate, its uncertainty, and what it means in practice.
+
+## Results
+
+{{< include ../work/sections/results_table.md >}}
+
+## Assumption checks
+
+{{< include ../work/sections/checks_table.md >}}
+
+## What changed from the plan
+
+{{< include ../work/sections/amendments_table.md >}}
+
+## Disclosures
+
+{{< include ../work/sections/disclosures.md >}}
+
+## Limits
+
+TODO what could still make the answer wrong, starting with anything the data can't show.
