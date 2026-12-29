@@ -1,34 +1,33 @@
 # analysis-spec
 
-A [Claude skill](https://code.claude.com/docs/en/skills) for planning, validating, running and reporting a statistical analysis of data you already have. The plan is locked before the outcome is examined, and every later change is recorded with its reason and what had already been seen.
+A [Claude skill](https://code.claude.com/docs/en/skills) that brings spec-driven design to statistical programming. You develop an idea into a plan, run it, and validate the fitted models by reading diagnostic plots and tests. When an assumption fails, the plan is amended and the analysis runs again.
+
+```
+idea → plan → execute → validate ──holds──→ report
+         ↑                 │
+         └───── amend ←──fails
+```
 
 ## The idea
 
-This project brings spec-driven design, as practiced in software with tools such as [OpenSpec](https://github.com/Fission-AI/OpenSpec), to this kind of statistical analysis. In spec-driven design, people and AI agree on a written spec before any code is written, and changes go through the spec first. Here, the analysis plan is the spec:
+In spec-driven design, as practiced in software with tools such as [OpenSpec](https://github.com/Fission-AI/OpenSpec), people and AI agree on a written spec before any code is written, and changes go through the spec first. Here, the analysis plan is the spec:
 
 | Spec-driven design | Here |
 |---|---|
-| Agree on the spec before writing code | Commit and tag `plan.md` before examining the outcome |
-| Propose a change to the spec, then implement it | Amend the plan, then rerun the analysis |
-| Check the code against the spec | Check the recorded results and the report against the plan |
+| Agree on the spec before writing code | Approve and commit `plan.md` before running the analysis |
+| Acceptance criteria | The model's assumptions, each with a plot, a number and what counts as failing |
+| Test the code against the spec | Validate the fitted model: read the plots, then the numbers, and give a verdict |
+| Propose a change to the spec, then implement it | Amend the plan, then run and validate again |
 
-Statistics adds one concern: a plan changed after seeing the results can be bent to fit them. So each amendment also records what had already been seen, and a late change usually makes the result exploratory.
+**Validation is the core.** Code that runs without errors can still fit the wrong model. A fit isn't treated as a result until its plots have been looked at and its assumptions judged. A failed check is one of the main reasons to amend the plan, along with data that aren't as expected, mistakes, and surprising results.
 
-OpenSpec isn't required. If your project uses it, each amendment becomes a change proposal.
+Statistics adds one concern: a plan changed after seeing the results can be bent to fit them. So each amendment records what had already been seen.
+
+OpenSpec isn't required. If your project uses it, each amendment becomes a change.
 
 ## Scope
 
-It is for inference: estimating an effect or testing a hypothesis. It doesn't cover predictive modeling, or designing a new study (sample size, randomization).
-
-## How it works
-
-**look → plan → test the method on fake data → lock → run → report**
-
-- `plan.md` is the spec. It's committed and tagged before the outcome is related to anything.
-- Changes are commits too, each with a note on why and what had been seen.
-- Every fit is recorded in `results.csv`, including the ones that failed or weren't planned.
-
-There is no framework to install: the skill is two short Markdown files, and git keeps the record. Claude writes the analysis in whatever language you use, from the current documentation. The rules are instructions, not enforced guarantees, so review the git history of anything important.
+It is for inference: estimating an effect or testing a hypothesis. It doesn't cover predictive modeling, or designing a new study (sample size, randomization). It works in any language: Claude writes the code from the current documentation. The rules are instructions, not enforced guarantees.
 
 ## Install
 
@@ -49,7 +48,10 @@ Then ask for what you need, such as "Help me plan an analysis of whether coachin
 | Path | Contents |
 |---|---|
 | `analysis-spec/SKILL.md` | The workflow |
-| `analysis-spec/references/traps.md` | Statistical mistakes that are easy to miss, read as needed |
+| `analysis-spec/assets/plan.md` | The plan template |
+| `analysis-spec/references/` | A guide for each phase, loaded only when needed |
+| `analysis-spec/references/models/` | 19 model classes: when to use each, its assumptions, how to check them, and what to do if they fail |
+| `analysis-spec/references/plots/` | 20 diagnostic plots: how to read each, what noise looks like, and how large a departure matters |
 | `analysis-spec.skill` | The same, packaged for upload |
 | `records-study-example/`, `.zip` | A study on simulated records, made with an earlier, script-based version of this skill |
 

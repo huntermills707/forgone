@@ -1,53 +1,57 @@
 ---
 name: analysis-spec
-description: Spec-driven statistical analysis of existing data. The plan is the spec, committed before the outcome is examined, and every later change is recorded with what had already been seen. Use when someone wants a statistical analysis plan, a hypothesis tested or an effect estimated, asks which test or model to use, wants to preregister or amend a plan, or wants a report checked against its plan. For inference, not prediction, and not for quick charts or summaries.
+description: Spec-driven design for statistical programming. Turn an idea into a plan, run it, validate the fitted models with diagnostic plots and tests, and amend the plan when an assumption fails. Use when someone wants a statistical analysis planned or carried out, a hypothesis tested, an effect estimated, a model chosen, model fit or assumptions checked, a diagnostic plot read, or an analysis plan written or amended. For inference, not predictive modeling, and not for a quick chart or summary.
 ---
 
 # Analysis spec
 
-`plan.md` is the spec. Analysis follows it, and changes go through it first. What matters is that a reader can see what was planned, what changed, and **what had been seen by then**.
+The plan is the spec. Code implements it, validation tests it, and when validation fails the plan is amended before the code is.
 
-Scale this to the stakes. A quick look needs no plan. A claim someone will act on does.
+```
+idea → plan → execute → validate ──holds──→ report
+         ↑                 │
+         └───── amend ←──fails
+```
 
-## Loop
+Work out from the project which phase it is in, and continue there. If the person names a phase ("validate this model", "amend the plan"), do that one. Each works alone on an existing analysis, too.
 
-1. **Look** at the data: structure, missingness, duplicates, impossible values, each column on its own. Don't relate the outcome to the exposure or any predictor yet: once seen, it can't be unseen.
-2. **Plan.** Settle with the user what they are really asking (describe, associate or cause), then write `plan.md`. If the data can't answer it, say so and stop: that is a finished analysis.
-3. **Test the method** on fake data with a known effect, using the code that will run on the real data. One large dataset catches flipped signs and wrong reference groups. For small samples, bootstraps, multi-step or unusual methods, simulate many, with and without an effect, and check bias and interval coverage.
-4. **Lock.** Get the user's approval, then commit and tag `plan-v1`. If they asked you to work alone, list in the plan the choices you made for them.
-5. **Run** the plan. Record every fit that uses the outcome in `results.csv`, including failed and unplanned ones: plan id, commit, n, estimate, interval, p, note. Check assumptions by plot and by size of departure, not by p-value alone.
-6. **Report** each planned question first: estimate, interval, what it means in practice. Then everything else that was run, labeled exploratory, and every amendment. Reread the report against the plan, `results.csv` and the git log.
+| Phase | Do | Leaves | Read |
+|---|---|---|---|
+| **Idea** | Turn the question and the data into something testable. Check the data can answer it | A question, and the rival explanations | `idea.md`. For effects from observational data, `design.md` |
+| **Plan** | Write the spec: question, data, model, **its assumptions, and how each will be checked** | `plan.md`, approved and committed | `choose-model.md`, then that model's guide in `models/` |
+| **Execute** | Write and run code that does what the plan says | Code, fits, `results.csv` | `execute.md` |
+| **Validate** | Draw and read the plots, run the tests, give a verdict on every assumption | `validation.md`, `figures/` | `validate.md`, then the guide in `plots/` for each plot |
+| **Amend** | Change the plan because something failed or turned out different, then execute and validate again | An entry in `plan.md`, committed | `amend.md` |
+| **Report** | Answer each question, with the evidence that the model can be believed | The report | below |
+
+Guides are in `references/`. Load only what the current step needs. Others, when they apply: `missing.md`, `uncertainty.md` (clusters, bootstrap), `postprocessing.md` (the answer isn't a coefficient), `subgroups.md`, `bias.md`.
+
+## Validation is the core
+
+A fit isn't a result until its assumptions have been checked. For every check in the plan:
+
+1. **Look at the plot.** Open the image, and say what it shows and where.
+2. **Read the numbers** beside it: how large is the departure, and how large would noise be at this n?
+3. **Decide:** holds, mild, serious or can't tell. Write it in `validation.md` with the figure.
+4. **Act.** Serious means the planned fallback, or an amendment. Mild means saying what it does to the answer.
+
+Never report from a p-value or a summary table alone, and never call a plot fine without opening it.
 
 ## Plan
 
-Only what this analysis needs. Give items short ids (Q1, M1) so results can cite them.
+Start from `assets/plan.md`, and leave out what this analysis doesn't need. Each model lists its assumptions as checks, with what would count as failing and what happens then. That makes them the spec's acceptance criteria. Items have short ids (Q1, M1, C1), so code, figures, results and amendments can point to them.
 
-- **Question:** who, what against what, which outcome and when, which summary measure. Smallest effect that matters. Confirmatory or exploratory
-- **Already known** about these data, by anyone
-- **Data:** sources, who is included, time zero, how key variables are built and when they'd be wrong
-- **Model:** the primary one per question, why, what it adjusts for and why, how the interval is made, how missing data are handled
-- **Checks,** and what you'll do if each fails. A fallback planned now costs nothing later
-- **Sensitivity:** aimed at the biggest doubt
-- **Multiplicity:** which tests count together. Default to Holm across confirmatory tests, counting planned ones that weren't run
+Show the person the plan and wait for a yes before running it. If they asked you to work alone, list the choices you made for them. Commit the plan before relating the outcome to anything: that is what separates a planned result from an exploratory one.
 
-## Changing the plan
+## Report
 
-Edit `plan.md`, add an entry under `## Amendments` (what, why, what had been seen), commit, and tag the next version. Then rerun.
+Answer each planned question first: estimate, interval, what it means in practice. Then the validation verdicts with the plots that decided them, what was amended and why, sensitivity results, and anything unplanned, labeled exploratory. A large p-value isn't "no effect": say what the interval rules out. Without a design that supports cause, write "associated with".
 
-| When it changed | The result is |
-|---|---|
-| Before the outcome was related to anything | Still confirmatory |
-| After, for a mistake that is wrong whatever the result | Corrected. Show old and new |
-| After, repairing the model's form because a check failed, same question | Still the answer. Show both, and say the interval understates the uncertainty |
-| After, for any other reason | Exploratory |
+Finally, compare the report with `plan.md`, `results.csv` and `validation.md`. Every planned item is answered, or its absence explained.
 
-In OpenSpec projects, make each amendment a change proposal.
+## Throughout
 
-## Ground rules
-
-- Look up functions and defaults in the current docs for the installed version. Set anything that affects the number explicitly, and save package versions with the results.
-- Choose the model by the question and how the data arose, never by comparing effects or p-values.
-- Ask the user about the question, the adjustment set, exclusions, and anything that makes a confirmatory result exploratory.
-- No git? Offer `git init`. Otherwise keep dated copies of the plan.
-
-Before writing the plan, read the sections of [references/traps.md](references/traps.md) that apply.
+- Choose and repair models by the question, the design and the diagnostics, never by which gives the better effect or p-value.
+- Look up functions and defaults in the current documentation of the installed version, in whatever language the project uses.
+- The person decides the question, the adjustment variables, exclusions, and changes that make a planned result exploratory.
+- If the project uses OpenSpec, the plan is the spec and each amendment is a change.
