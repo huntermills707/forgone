@@ -82,9 +82,9 @@ def cmd_init(a):
     write(d / ".statplan" / "access.csv", ACOLS, [])
     if a.openspec:
         o = d / "openspec"
-        shutil.copytree(assets / "openspec", o / "schemas" / "stats-plan", dirs_exist_ok=True)
+        shutil.copytree(assets / "openspec", o / "schemas" / "analysis-spec", dirs_exist_ok=True)
         if not (o / "config.yaml").exists():
-            (o / "config.yaml").write_text("schema: stats-plan\n")
+            (o / "config.yaml").write_text("schema: analysis-spec\n")
     print(
         f"Created {d}. Next: put data files in {d}/data, write {d}/plan.md, then run `python tools/statplan.py check`."
     )

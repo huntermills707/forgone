@@ -24,11 +24,11 @@ jobs:
           version: "1"
       - run: Rscript -e 'install.packages(c("jsonlite", "knitr"))'
       - run: python -m pip install pandas numpy scipy statsmodels matplotlib pytest pytest-xdist ruff
-      - run: ruff check --select F stats-plan/scripts/statplan.py stats-plan/scripts/statplan_lib
-      - run: ruff format --check --line-length 110 stats-plan/scripts/statplan_lib
+      - run: ruff check --select F analysis-spec/scripts/statplan.py analysis-spec/scripts/statplan_lib
+      - run: ruff format --check --line-length 110 analysis-spec/scripts/statplan_lib
       # the R and Julia tests skip themselves when the program is missing, so make sure it isn't
       - run: Rscript --version && julia --version
-      - run: python -m pytest -q -n auto stats-plan/tests
+      - run: python -m pytest -q -n auto analysis-spec/tests
         env:
           OMP_NUM_THREADS: "1"
           OPENBLAS_NUM_THREADS: "1"

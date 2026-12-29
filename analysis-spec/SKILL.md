@@ -1,9 +1,9 @@
 ---
-name: stats-plan
+name: analysis-spec
 description: Plan, validate, run and report a statistical analysis of existing (retrospective) data in Python, R, Julia, Stata, SAS or another language, with a person approving each step or autonomously, from a locked, versioned plan with every change justified. Helps turn data and ideas into testable hypotheses, and choose a model class (linear, logistic, count, ordinal, GEE, mixed, survival, competing risks, repeated events, multi-state, time series, causal designs, time-varying treatment, double machine learning, Bayesian, meta-analysis), plus bootstrapping. Use when asked which test or model to use, wants a statistical analysis plan, a study analysis or a hypothesis tested properly, or wants to preregister, amend a plan, handle a missing or sparse data source, separate confirmatory from exploratory results, control repeated testing, or check a report against its plan. Also use in any project with plan.md and tools/statplan.py. For inference, not predictive modeling. Not for quick one-off charts or summaries.
 ---
 
-# Stats plan
+# Analysis spec
 
 The plan is the source of truth. It will change, and that is fine: the aim is to make each change visible, with its reason and **what had already been seen**. A change made before the outcome is opened is free. The same change made after is a new, exploratory analysis, apart from two narrow exceptions (`amendments.md`).
 

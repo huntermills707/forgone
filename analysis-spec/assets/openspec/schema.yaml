@@ -1,4 +1,4 @@
-name: stats-plan
+name: analysis-spec
 version: 1
 description: Statistical inference with a locked plan and justified amendments
 artifacts:

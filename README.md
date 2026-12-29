@@ -1,4 +1,4 @@
-# stats-plan
+# analysis-spec
 
 A [Claude skill](https://code.claude.com/docs/en/skills) for planning, validating, running and reporting a statistical analysis of data you already have. The plan is locked before the outcome is opened, and every later change is recorded with its reason and what had already been seen.
 
@@ -37,10 +37,10 @@ It assumes good faith. The tools make honest work easy to show, but they can't s
 
 ```sh
 mkdir -p ~/.claude/skills
-cp -r stats-plan ~/.claude/skills/
+cp -r analysis-spec ~/.claude/skills/
 ```
 
-**Claude app:** upload `stats-plan.skill` where you manage skills.
+**Claude app:** upload `analysis-spec.skill` where you manage skills.
 
 Then ask for what you need, such as "Help me plan an analysis of whether coaching lowered blood pressure in `clinic.csv`."
 
@@ -55,14 +55,14 @@ Then ask for what you need, such as "Help me plan an analysis of whether coachin
 | Python, R | Tested, with code for every model class |
 | Julia | Client tested, no model code |
 | Stata, SAS | Clients written from the documentation and **never run in Stata or SAS**, no model code |
-| Others | Through the command line: see [languages.md](stats-plan/references/languages.md) |
+| Others | Through the command line: see [languages.md](analysis-spec/references/languages.md) |
 
 ## What's here
 
 | Path | Contents |
 |---|---|
-| `stats-plan/` | The skill's source: `SKILL.md`, guides, scripts, templates and tests |
-| `stats-plan.skill` | The same, packaged for upload |
+| `analysis-spec/` | The skill's source: `SKILL.md`, guides, scripts, templates and tests |
+| `analysis-spec.skill` | The same, packaged for upload |
 | `records-study-example/` | A finished study built from simulated patient records |
 | `records-study-example.zip` | The example with its rendered pages. Unzip it and open `_site/index.html` |
 
@@ -70,19 +70,21 @@ The example was made with an earlier version of the tools and keeps its own copy
 
 ## Development
 
-Run the tests after changing anything in `stats-plan/scripts/`:
+The scripts and project files keep the name `statplan` (`statplan.py`, `.statplan/`), so existing projects still work.
+
+Run the tests after changing anything in `analysis-spec/scripts/`:
 
 ```sh
 pip install pandas numpy scipy statsmodels matplotlib pytest pytest-xdist
-pytest -n auto stats-plan/tests
+pytest -n auto analysis-spec/tests
 ```
 
 The R and Julia tests are skipped if those programs aren't installed. The R tests need the `jsonlite` package.
 
-`stats-plan.skill` isn't rebuilt automatically. After committing a change to `stats-plan/`, rebuild it from the committed files, then commit the package:
+`analysis-spec.skill` isn't rebuilt automatically. After committing a change to `analysis-spec/`, rebuild it from the committed files, then commit the package:
 
 ```sh
-git archive --format=zip -o stats-plan.skill HEAD stats-plan
+git archive --format=zip -o analysis-spec.skill HEAD analysis-spec
 ```
 
 ## License
