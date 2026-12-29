@@ -32,8 +32,8 @@ Choose from the question and how the data were generated, not from which model g
 Load only the matching guide in `references/models/`.
 
 ## 3. Choices that change the question, not just the fit
-- **GEE or mixed?** GEE gives the average difference between populations. A mixed model gives the change within a unit. For yes/no outcomes these are different numbers. Mixed models tolerate dropout better. GEE needs more clusters
-- **Odds ratio, risk ratio or risk difference?** They answer different questions. With common outcomes, odds ratios look larger than risk ratios
+- **GEE or mixed?** GEE gives the average difference between populations. A mixed model gives the difference for units with the same random effects. That is a change within a unit only if the exposure varies within units, and is separated from differences between them. For yes/no outcomes these are different numbers. Mixed models tolerate dropout better. GEE needs more clusters
+- **Odds ratio, risk ratio or risk difference?** They answer different questions. With common outcomes, odds ratios lie further from 1 than risk ratios
 - **Hazard ratio or survival difference?** A hazard ratio needs roughly proportional hazards to summarize well. Restricted mean survival time and risk at a fixed time don't
 - **Cause-specific or subdistribution hazard?** Cause-specific for mechanism, cumulative incidence for actual risk
 - **The reported number** can be computed from the model afterwards, so choose the model for fit and structure, and the scale afterwards: `postprocessing.md`

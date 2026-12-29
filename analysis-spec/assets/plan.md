@@ -29,7 +29,7 @@ Already known about these data:
 ### C1: assumption, for M1
 - Plot, from references/plots:
 - Numbers:
-- Fails if:
+- Fails if (a limit for each number, beyond noise at this n):
 - Then: use B1 | amend | report as a limitation
 
 Argued, because no plot can show them (independence, no unmeasured confounding):

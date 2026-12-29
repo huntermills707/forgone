@@ -49,7 +49,7 @@ Answer each planned question first: estimate, interval, what it means in practic
 
 Let code insert the numbers, or copy them from `results.csv`: never from memory. Use corrected p-values for confirmatory tests.
 
-Finally, compare the report with `plan.md`, `results.csv` and `validation.md`. Every planned item is answered, or its absence explained, and nothing is stale.
+Finally, compare the report with `plan.md`, `results.csv` and `validation.md`. Every planned item is answered, or its absence explained. Every number comes from a validated model, or says beside it that it doesn't. Nothing is stale.
 
 ## Stale results
 

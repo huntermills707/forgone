@@ -34,4 +34,4 @@ Checks: is the mean structure right (linearity)? Secondary: is the spread consta
 Smoother range in residual SDs, against the noise limit above. **Targeted test:** refit with a 3-4 df spline and compare (F or likelihood ratio). RESET says that something bends, but not what or where.
 
 ## Lean on
-**Plot** for the shape and which predictor causes it. **Numbers** for whether a faint bend is more than noise. In a large sample a tiny bend gives p < 0.001: go by the range in SDs, and by how far the reported estimate moves with the spline.
+**Plot** for the shape and which predictor causes it. **Numbers** for whether a faint bend is more than noise. In a large sample a tiny bend gives p < 0.001: go by the range in SDs.

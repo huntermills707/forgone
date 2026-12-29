@@ -10,7 +10,7 @@ Write it in the plan when it isn't simply the model's own standard error.
 | Reported number comes from several steps (weights, imputation, prediction, then a contrast) | Bootstrap the whole chain, unless one step is matching |
 | Weights for the average effect in everyone | Robust errors are safe, a little wide. Other targets: `causal-design` |
 | Treatment over time | Bootstrap people, or TMLE's own formula: `time-varying` |
-| Few units, or an odd statistic, and random assignment | Permutation test |
+| Few units, or an odd statistic, and **documented** random assignment | Permutation test, shuffling as the lottery did. Groups that merely look alike don't justify it |
 | Several imputed datasets | Rubin's rules, with small-sample degrees of freedom |
 | Machine learning for adjustment | The influence function: `models/double-ml.md`. Don't bootstrap it |
 

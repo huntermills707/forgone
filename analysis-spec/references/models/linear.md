@@ -14,6 +14,6 @@
 **Size:** 10-20 rows per coefficient at the very least.
 
 **Traps**
-- For before and after data, adjust for the baseline. A change score is less precise, and misleads when groups start apart
+- For before and after data in a **randomized** study, adjust for the baseline: it is more precise than a change score. When groups start apart for other reasons, the two answer different questions, and either can mislead. With a noisy baseline, adjusting can invent an effect. Choose by the design: `causal-design`
 - Logging the outcome changes the question to a ratio of geometric means
 - Coefficients of the adjustment variables aren't effects. Don't interpret them (the "Table 2 fallacy")

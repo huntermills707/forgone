@@ -2,9 +2,9 @@
 
 1. **Look at the data first,** with the list below. Compare with D1. If they differ, amend now, while it is free. Don't relate the outcome to the exposure or a predictor before the plan is committed.
 2. **Prepare** in code, never by hand in the file. Count rows before and after every join and exclusion.
-3. **Try the code on fake data** with a known, strong effect, coded like the real data (same labels and types). It catches flipped events, swapped reference groups, wrong scales and forgotten offsets. For small samples, few clusters, bootstraps or several chained steps, simulate a few hundred datasets, with and without an effect: is the estimate centered on the truth, and do 95% intervals cover it about 95% of the time? See *Reading a simulation*.
+3. **Try the code on fake data** with a known, strong effect, coded like the real data (same labels and types). It catches flipped events, swapped reference groups, wrong scales and forgotten offsets. Include **every fallback,** on data with the problem that would trigger it. Then compare the code with each item of the plan, checks included: a mismatch is free to fix now. For small samples, few clusters, bootstraps or several chained steps, simulate a few hundred datasets, with and without an effect: is the estimate centered on the truth, and do 95% intervals cover it about 95% of the time? See *Reading a simulation*.
 4. **Fit** what M1 says, with every option that affects the number set explicitly. Fix seeds.
-5. **Record** every fit on the real outcome in `results.csv`, including failed and unplanned ones: plan id, commit, planned or not, n, estimate, interval, p, scale, note. A set of refits (bootstrap, leave-one-out) is one row. Have the code write the rows, with the diagnostic and sensitivity numbers the report will quote, such as dispersion or an E-value.
+5. **Record** every fit on the real outcome in `results.csv`, including failed and unplanned ones: plan id, commit, planned or not, n, estimate, interval, p, scale, validated or not, note. A set of refits (bootstrap, leave-one-out) is one row. Have the code write the rows, with the diagnostic and sensitivity numbers the report will quote, such as dispersion or an E-value.
 6. **Save the software versions** in the language's usual lock file, or the session information.
 7. **Keep what validation needs:** residuals, fitted values, the rows used.
 8. Tick the task in `plan.md`, and validate before interpreting the estimate.
@@ -42,6 +42,7 @@ Anything here that could change the answer goes in the plan.
 Check that enough runs were made for these figures to be stable: 300 give coverage within about 2.5 points. A pass says nothing about confounding.
 
 ## Silent mistakes
+- **Never silence warnings from a fit.** Record them. "Converged" isn't enough: a mixed model can report it with a standard error of 100,000,000. Check that standard errors and variances are plausible
 - Text categories sort alphabetically, so the reference group or the event can flip. Code 0/1, or set the levels
 - Formulas drop rows with missing values. Compare the fit's n with the data
 - Duplicate or missing keys multiply rows in a join

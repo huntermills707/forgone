@@ -16,6 +16,8 @@ Checks: constant variance. The y-axis is sqrt(|standardized residual|), so the s
 | 500 | 1.2 | 1.35 |
 | 5000 | 1.05 | 1.1 |
 
+For a smoother using about two thirds of the points, the usual default. With half of them the limits are about 4.2, 2.3 and 1.45 at n = 30, 100 and 500.
+
 ## Size
 SD ratio under 1.5 small, 1.5–3 moderate, over 3 large.
 

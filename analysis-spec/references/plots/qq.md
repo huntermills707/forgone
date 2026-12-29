@@ -34,6 +34,8 @@ Typical gaps are a little over half the limit. End points wobble a lot at every 
 - **Moderate:** middle gap 0.15–0.4, or a steady run of tail points straying by 1–2 SD
 - **Large:** middle gap over 0.4, or tail points straying by more than 2 SD
 
+Judge both: a small middle gap doesn't excuse a large tail gap. For a coefficient or mean from a few hundred rows or more, heavy tails mostly cost precision, so a plan may set a looser limit and say why. It can't for prediction intervals.
+
 ## Traps
 - **Light tails never produce big gaps**, so check the last column instead. If both ends flatten and the most extreme point falls short of its range, the departure is beyond noise. Call it mild, because light tails do little harm to inference. Call it serious only if the middle gap is also large, which suggests two clusters or a missing group.
 - **Line type.** A line through the quartiles (R `qqline`, ggplot2) follows the bulk, so tails stand out. A mean-and-SD line (SPSS, statsmodels `line='s'`) is tilted by outliers, so heavy tails also show as an S in the middle.

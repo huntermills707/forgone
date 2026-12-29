@@ -38,7 +38,8 @@ These rules are for regression coefficients. Means, risks and prevalence are bia
 ## 4. If you impute
 - Include the outcome and everything in the analysis model, plus variables that predict missingness. (For survival, include the event indicator and cumulative hazard.)
 - At least as many datasets as the percentage of incomplete rows, and 20 or more. Combine with Rubin's rules.
+- Each imputed dataset needs its own draw of the imputation model's parameters, not only new noise around one fit. Otherwise intervals are too narrow. Standard packages do this, hand-written code often doesn't.
 - Fix the seed. Match interactions and curves with the analysis model.
 
 ## 5. Check the assumption, not only the method
-The data can't show whether missingness depends on unseen values. Plan an S item: complete cases against imputation, or shift imputed values and find where the conclusion changes. Show missingness against the observed variables.
+The data can't show whether missingness depends on unseen values. Plan an S item: complete cases against imputation, or shift imputed values over a plausible range, and report how the estimate and interval move. Name the shift where the conclusion changes, if there is one: an interval that already includes no effect has none. Show missingness against the observed variables.

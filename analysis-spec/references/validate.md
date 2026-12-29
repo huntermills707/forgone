@@ -8,7 +8,7 @@ Start from the check as the plan wrote it: its plot, its numbers and its `Fails 
 1. **Draw it** with the language's standard tools, save it in `figures/`, and **open the image**.
 2. **Read the plot first,** with its guide in `plots/`: *"The [line] should be [flat, straight, on the diagonal]. It [does what], [where]. [Groups, gaps, single points?]"*
 3. **Then the numbers:** *"The largest departure is [size, in meaningful units]. Noise at this n reaches [limit]."* The guides give limits. If none fits, simulate from the fitted model, draw the same plot a few times, and compare.
-4. **Verdict:** holds, mild, serious, or can't tell. **The plan's `Fails if` decides:** if it is met, the verdict is serious. Below it, or if the plan gave no limit, use the size table in the plot's guide, and the noise. How far the estimate would move doesn't set the verdict: looking at that first turns repair into picking a result.
+4. **Verdict:** holds, mild, serious, or can't tell, by the table below.
 5. **Write it** in `validation.md`:
 
 ```
@@ -20,6 +20,19 @@ Action: fallback B1.
 Afterwards: the estimate moved from 2.1 to 1.4.
 ```
 
+### The verdict
+Compare the departure with the noise at this n first, then with its size, for **every** number the check lists. The worst number decides.
+
+| Departure | Verdict |
+|---|---|
+| Within noise, with enough data to have seen a large problem | Holds, even if it is over the plan's limit |
+| Within noise, but so few data that a large problem could look the same | Can't tell |
+| Beyond noise, small in the guide's size table | Holds, noted |
+| Beyond noise, larger than that, but under the plan's `Fails if` | Mild |
+| Beyond noise, and over the plan's `Fails if`, or *large* in the guide if the plan gave no limit for that number | **Serious** |
+
+A plan's limit can be looser than the guide's *large* only for a reason written in the plan. How far the estimate would move under a repair doesn't set the verdict: looking at that first turns repair into picking a result. Influence checks are the exception, since there movement is what's measured.
+
 ## Which plots
 
 | Model | Plots | Numbers |
@@ -28,7 +41,7 @@ Afterwards: the estimate moved from 2.1 to 1.4.
 | Yes/no | `observed-fitted`, `calibration` | Largest gap in points, events per group |
 | Count, cost | `observed-fitted`, `quantile-residuals` | Largest gap along each predictor, dispersion, zeros observed against expected |
 | Ordinal | `observed-fitted` at each cut | Estimate at each cut |
-| GEE, mixed | `observed-fitted` by exposure and visit, `residuals-fitted`, `random-effects` | Number of clusters, slope variation |
+| GEE, mixed | `observed-fitted` by exposure and visit, `residuals-fitted`, `scale-location`, `qq`, `random-effects` | Number of clusters, slope variation, change without each cluster |
 | Cox, repeated events | `schoenfeld`, `loglog`, `martingale`, `dfbetas` | Hazard ratio by period |
 | Competing risks, multi-state | `schoenfeld` for each event or move | Same |
 | Time series | `acf`, `residuals-fitted` | Lag 1, seasonal lag |

@@ -9,7 +9,7 @@ Diagnostic plots show whether a model fits. They can't show that it is the wrong
 - **Circularity.** Does anything learn from the outcome and then get tested on it: variable selection, cut points, tuning?
 - **Fragility.** Which single choice, made differently, would most likely change the answer? Is it a sensitivity analysis?
 - **Precision.** If the result is null, will the interval be narrow enough to mean something?
-- **Checks.** Does every assumption have a check or an argument? For each check, what would failing look like, and what happens then? Could it fail at all? Totals by a group that is already in the model always match.
+- **Checks.** Does every assumption have a check or an argument? For each check, what would failing look like, and what happens then? Could it fail at all? Would a correct model pass at this n? With 30 rows, a limit of 0.5 SD on a residual smoother fails most correct models, so take limits from the plot's guide: its *large*, and beyond its noise limit. Totals by a group that is already in the model always match.
 
 Note in the plan what the review changed, or what it tried if nothing changed.
 
