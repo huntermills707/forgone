@@ -1,0 +1,30 @@
+name: analysis-spec
+version: 1
+description: A statistical analysis whose plan is the spec. Each change is one amendment, executed and validated
+artifacts:
+  - id: amendment
+    generates: amendment.md
+    description: What changes in the analysis plan, and why
+    template: amendment.md
+    instruction: |
+      One change is one amendment, or the initial plan. plan.md at the project root is the
+      source of truth: name the items affected (Q1, M1, C1), and don't restate it here.
+      Say what prompted the change. For a failed check, give its id, verdict and figure.
+      Say what had been seen by then: predictors, the outcome or results.
+      Follow references/amend.md of the analysis-spec skill for the status.
+    requires: []
+  - id: tasks
+    generates: tasks.md
+    description: Steps to apply the amendment, run the analysis and validate it
+    template: tasks.md
+    instruction: |
+      Use checkboxes: `- [ ] 1.1 Step`, each naming the plan items it serves.
+      Every task that fits or refits a model is followed by one that validates it.
+    requires: [amendment]
+apply:
+  requires: [tasks]
+  tracks: tasks.md
+  instruction: |
+    Follow tasks.md in order. Edit and commit plan.md before running anything.
+    Get the person's approval first, unless they asked you to work alone.
+    If a check fails with no planned fallback, stop: that is a new change.

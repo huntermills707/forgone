@@ -19,11 +19,11 @@ In spec-driven design, as practiced in software with tools such as [OpenSpec](ht
 | Test the code against the spec | Validate the fitted model: read the plots, then the numbers, and give a verdict |
 | Propose a change to the spec, then implement it | Amend the plan, then run and validate again |
 
-**Validation is the core.** Code that runs without errors can still fit the wrong model. A fit isn't treated as a result until its plots have been looked at and its assumptions judged. A failed check is one of the main reasons to amend the plan, along with data that aren't as expected, mistakes, and surprising results.
+**Validation is the core.** Code that runs without errors can still fit the wrong model. A fit isn't treated as a result until its plots have been looked at and its assumptions judged. Because plots can't reveal a flawed design, the plan itself is reviewed before anything runs. A failed check is one of the main reasons to amend the plan, along with data that aren't as expected, mistakes, and surprising results.
 
 Statistics adds one concern: a plan changed after seeing the results can be bent to fit them. So each amendment records what had already been seen.
 
-OpenSpec isn't required. If your project uses it, each amendment becomes a change.
+OpenSpec isn't required. If your project uses it, the skill includes an OpenSpec schema that makes each amendment a change with its own tasks.
 
 ## Scope
 
@@ -49,6 +49,7 @@ Then ask for what you need, such as "Help me plan an analysis of whether coachin
 |---|---|
 | `analysis-spec/SKILL.md` | The workflow |
 | `analysis-spec/assets/plan.md` | The plan template |
+| `analysis-spec/assets/openspec/` | An optional OpenSpec schema |
 | `analysis-spec/references/` | A guide for each phase, loaded only when needed |
 | `analysis-spec/references/models/` | 19 model classes: when to use each, its assumptions, how to check them, and what to do if they fail |
 | `analysis-spec/references/plots/` | 20 diagnostic plots: how to read each, what noise looks like, and how large a departure matters |

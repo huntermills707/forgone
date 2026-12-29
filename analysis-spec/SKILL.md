@@ -18,7 +18,7 @@ Work out from the project which phase it is in, and continue there. If the perso
 | Phase | Do | Leaves | Read |
 |---|---|---|---|
 | **Idea** | Turn the question and the data into something testable. Check the data can answer it | A question, and the rival explanations | `idea.md`. For effects from observational data, `design.md` |
-| **Plan** | Write the spec: question, data, model, **its assumptions, and how each will be checked** | `plan.md`, approved and committed | `choose-model.md`, then that model's guide in `models/` |
+| **Plan** | Write the spec: question, data, model, **its assumptions, and how each will be checked** | `plan.md`, approved and committed | `choose-model.md`, that model's guide in `models/`, then `review-plan.md` |
 | **Execute** | Write and run code that does what the plan says | Code, fits, `results.csv` | `execute.md` |
 | **Validate** | Draw and read the plots, run the tests, give a verdict on every assumption | `validation.md`, `figures/` | `validate.md`, then the guide in `plots/` for each plot |
 | **Amend** | Change the plan because something failed or turned out different, then execute and validate again | An entry in `plan.md`, committed | `amend.md` |
@@ -41,17 +41,33 @@ Never report from a p-value or a summary table alone, and never call a plot fine
 
 Start from `assets/plan.md`, and leave out what this analysis doesn't need. Each model lists its assumptions as checks, with what would count as failing and what happens then. That makes them the spec's acceptance criteria. Items have short ids (Q1, M1, C1), so code, figures, results and amendments can point to them.
 
-Show the person the plan and wait for a yes before running it. If they asked you to work alone, list the choices you made for them. Commit the plan before relating the outcome to anything: that is what separates a planned result from an exploratory one.
+**Try to break the plan before running it** (`review-plan.md`): plots can't reveal a flawed design. Then show the person and wait for a yes before running it. If they asked you to work alone, list the choices you made for them, and see *Working alone*. Commit the plan before relating the outcome to anything: that is what separates a planned result from an exploratory one.
 
 ## Report
 
 Answer each planned question first: estimate, interval, what it means in practice. Then the validation verdicts with the plots that decided them, what was amended and why, sensitivity results, and anything unplanned, labeled exploratory. A large p-value isn't "no effect": say what the interval rules out. Without a design that supports cause, write "associated with".
 
-Finally, compare the report with `plan.md`, `results.csv` and `validation.md`. Every planned item is answered, or its absence explained.
+Let code insert the numbers, or copy them from `results.csv`: never from memory. Use corrected p-values for confirmatory tests.
+
+Finally, compare the report with `plan.md`, `results.csv` and `validation.md`. Every planned item is answered, or its absence explained, and nothing is stale.
+
+## Stale results
+
+A result or verdict belongs to the plan, data and code it came from. Record the commit with each, and commit before running. When any of those change, whatever depends on them is out of date until it is run and validated again.
+
+## Working alone
+
+Stop and report what you have when:
+- the data can't answer the question, or can't separate the exposure from something else. "These data can't answer that, because..." is a finished analysis
+- the method fails on fake data twice, after different fixes
+- the data look wrong in a way that could change the answer. For a few odd values, continue, and add a sensitivity analysis without them
+- the same item needs a third amendment
+
+Low power isn't a reason to stop. Say in the plan that a null result will be inconclusive.
 
 ## Throughout
 
 - Choose and repair models by the question, the design and the diagnostics, never by which gives the better effect or p-value.
 - Look up functions and defaults in the current documentation of the installed version, in whatever language the project uses.
 - The person decides the question, the adjustment variables, exclusions, and changes that make a planned result exploratory.
-- If the project uses OpenSpec, the plan is the spec and each amendment is a change.
+- If the project uses OpenSpec, copy `assets/openspec/` to `openspec/schemas/analysis-spec/`, and set `schema: analysis-spec` in `openspec/config.yaml` if the person wants it as the default. Each amendment is then a change.

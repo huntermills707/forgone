@@ -8,6 +8,7 @@ Already known about these data:
 - Estimand: who, what against what, which outcome and when, which summary
 - Smallest effect that matters:
 - Role: confirmatory | exploratory
+- Tests that count together, and the correction:
 
 ## Data
 ### D1: source
@@ -38,6 +39,9 @@ Argued, because no plot can show them (independence, no unmeasured confounding):
 
 ## Sensitivity
 ### S1: the biggest doubt, and the analysis that addresses it
+
+## Review
+What was tried to break this plan, and what changed:
 
 ## Tasks
 - [ ] Prepare data (D1)

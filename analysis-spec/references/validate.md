@@ -10,7 +10,7 @@ Run this for M1, for any fallback or repair that replaces it, and for sensitivit
 5. **Write it** in `validation.md`:
 
 ```
-### C1 (M1): linear in age. Serious
+### C1 (M1, commit 3f2a91c): linear in age. Serious
 ![](figures/c1.png)
 Plot: smoother bends upward above 70. Numbers: range 1.1 SD, noise limit 0.35 at n = 500.
 Lean on: both agree. Effect on the answer: M1's estimate moves from 2.1 to 1.4 with a spline.
