@@ -1,6 +1,0 @@
-time,plan_version,item,outcome,why,sha
-2026-12-27T03:34:03+00:00,0,D1,no,,8f4a33bca692
-2026-12-27T03:34:03+00:00,0,D2,no,,874de0d1bfa7
-2026-12-27T03:34:03+00:00,0,D3,no,,34a4bb151411
-2026-12-27T03:34:23+00:00,1,D3,yes,apply E4 and build the outcome,34a4bb151411
-2026-12-27T03:34:29+00:00,1,D3,yes,"fit M1, S1 to S3",34a4bb151411

@@ -1,0 +1,60 @@
+check,number,value
+C1,age: change in beta,0.289638100284206
+C1,age: range in SDs,0.2808102612994567
+C1,male: change in beta,0.43341334692933275
+C1,male: range in SDs,0.2063210439585986
+C1,ef: change in beta,0.36813785890960105
+C1,ef: range in SDs,0.351629141577089
+C1,kidney: change in beta,0.9391298973884933
+C1,kidney: range in SDs,0.4166313084972417
+C1,year: change in beta,0.3987574132569434
+C1,year: range in SDs,0.3463782607476963
+C6,change in beta,1.6026166163125972
+C6,range in SDs,0.7613333798204722
+C6,smoother at start,-0.8182092394434219
+C6,smoother at end,0.7844073768691753
+C6,log-log gap at 7 months,-0.5481624042401141
+C6,log-log gap at 12 months,-0.1956658943003895
+C6,log-log gap at 18 months,-0.1409270242113323
+C6,log-log gap at 26 months,0.07295044653918481
+C6,log-log gap at 37 months,0.12841113478719865
+C6,log-log gap change,0.6765735390273128
+C6,HR before 12 months,0.7017704684871038
+C6,HR before 12 months low,0.42802058498032436
+C6,HR before 12 months high,1.1506030497651136
+C6,HR after 12 months,1.221362905221304
+C6,HR after 12 months low,0.8118437509770865
+C6,HR after 12 months high,1.837456215503624
+C2,age: range in SDs,0.27495002877975133
+C2,"age: LR chi2 (2 df), mean",6.99082317475947
+C2,age: p of mean chi2,0.030336259845024596
+C2,ef: range in SDs,0.2602045234625432
+C2,"ef: LR chi2 (2 df), mean",0.8755521893024707
+C2,ef: p of mean chi2,0.6454702909292336
+C2,year: range in SDs,0.061350634703187704
+C2,"year: LR chi2 (2 df), mean",0.34951956414431606
+C2,year: p of mean chi2,0.8396586976174765
+C3,share of B outside A,0.010384615384615384
+C3,share of A outside B,0.008225806451612902
+C3,lowest propensity,0.2973694892616964
+C3,highest propensity,0.8572637325928392
+C3,largest weight,6.118151101135856
+C3,"effective n, A",142.63215374248355
+C3,"effective n, B",187.02340843439362
+C7,age: SMD before,-0.2846074807149625
+C7,age: SMD weighted,0.010802339117735229
+C7,male: SMD before,-0.1826780519853228
+C7,male: SMD weighted,0.009601678402885812
+C7,ef: SMD before,-0.16684926860875696
+C7,ef: SMD weighted,-0.008722676763832688
+C7,kidney: SMD before,0.1387631756242005
+C7,kidney: SMD weighted,-0.012102214963201989
+C7,year: SMD before,-0.15157297785264467
+C7,year: SMD weighted,0.015147305550230045
+C4,"largest change, SEs",-0.19026605341053854
+C4,patient id,20278.0
+C5,mean measured,41.5
+C5,mean imputed,40.4092521128318
+C5,SD ratio imputed/measured,0.9941272900184407
+C5,share outside 10-80,0.0
+code,largest gap from lifelines coefficient,0.00026183185934608444

@@ -1,0 +1,11 @@
+strong effect, n=3000: RMST diff 5.67, truth 5.08; log HR -0.758, truth -0.700
+S2 on the same data: 5.63
+lifelines log HR -0.758
+age bends: M1            mean 2.95 (se 0.08), truth 2.89
+age bends: B1            mean 2.86 (se 0.08), truth 2.89
+kidney early only: M1    mean 3.02 (se 0.07), truth 2.95
+kidney early only: B2    mean 3.01 (se 0.08), truth 2.95
+log HR 0.0, RMST truth 0.00: mean 0.04, SD 1.35, mean boot SE 1.39, coverage 0.940, misses low/high 0.033/0.028, half-width 2.66
+   M2: mean -0.002, coverage 0.935, misses low/high 0.030/0.035; failed samples 0
+log HR -0.4, RMST truth 3.12: mean 3.12, SD 1.31, mean boot SE 1.37, coverage 0.938, misses low/high 0.033/0.030, half-width 2.63
+   M2: mean -0.408, coverage 0.945, misses low/high 0.028/0.028; failed samples 0

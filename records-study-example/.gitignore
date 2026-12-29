@@ -1,7 +1,0 @@
-_site/
-.quarto/
-work/
-__pycache__/
-
-/.quarto/
-**/*.quarto_ipynb

@@ -58,7 +58,7 @@ Then ask for what you need, such as "Help me plan an analysis of whether coachin
 | `analysis-spec/references/models/` | 19 model classes: when to use each, its assumptions, how to check them, and what to do if they fail |
 | `analysis-spec/references/plots/` | 20 diagnostic plots: how to read each, what noise looks like, and how large a departure matters |
 | `analysis-spec.skill` | The same, packaged for upload |
-| `records-study-example/`, `.zip` | A study on simulated records, made with an earlier, script-based version of this skill |
+| [`heart-failure-example/`](heart-failure-example/) | A full study made by an agent using this skill, on simulated patients, compared with the truth |
 
 After committing a change to `analysis-spec/`, rebuild the package and commit it:
 
