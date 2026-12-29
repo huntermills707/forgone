@@ -45,6 +45,48 @@ def fit(p, item="M1", /, **k):
     return p.call("log_fit", **{x: v for x, v in {**given, **k}.items() if v != "leave out"})
 
 
+# ---------- outcomes stay hidden ----------
+def seen_both_ways(p, item):
+    """The columns and rows that load() and the plain-text bridge show, before the lock."""
+    code = f"import sys; sys.path[:0] = ['tools']; import statplan as sp; print(sp.load('{item}').to_csv(index=False))"
+    q = subprocess.run([PY, "-c", code], cwd=p.d, capture_output=True, text=True)
+    assert q.returncode == 0, q.stderr
+    written = (p.d / p.cli("data", item).strip().splitlines()[-1]).read_text()
+    return [list(csv.DictReader(t.strip().splitlines())) for t in (q.stdout, written)]
+
+
+def with_file(name, content, extra=""):
+    item = f"### D2: codes\n- file: data/{name}\n- planned: all\n- fallback: none\n{extra}\n"
+    p = Proj(plan=PLAN.replace("### D1", item + "### D1", 1))
+    p.write(f"data/{name}", content)
+    return p
+
+
+def test_hidden_rows_stay_hidden_when_codes_are_numbers():
+    codes = "id,code\n1,19\n2,018\n3,7\n4,\n"  # the empty cell makes pandas read 19 as 19.0
+    p = with_file("dx.csv", codes, "- hides: code = 19, 018\n")
+    for rows in seen_both_ways(p, "D2"):
+        assert [r["id"] for r in rows] == ["3", "4"], rows
+
+
+def test_hidden_rows_stay_hidden_when_codes_are_text():
+    p = with_file("dx.csv", "id,code\n1,W19\n2,W19.0\n3,I10\n", "- hides: code = W19\n")
+    for rows in seen_both_ways(p, "D2"):
+        assert [r["id"] for r in rows] == ["2", "3"], rows
+
+
+def test_outcome_stays_hidden_in_txt_files():
+    for sep in ("\t", ","):
+        p = with_file("a.txt", f"id{sep}sbp6\n1{sep}140\n2{sep}150\n")
+        for rows in seen_both_ways(p, "D2"):
+            assert set(rows[0]) == {"id", "sbp6_observed"}, rows
+
+
+def test_hiding_by_a_missing_column_is_refused():
+    p = with_file("dx.csv", "id,code\n1,19\n", "- hides: nocode = 19\n")
+    refused(lambda: p.cli("data", "D2"), "isn't in the file")
+
+
 # ---------- the log notices every change in a result ----------
 def test_changed_interval_is_a_new_result():
     p = locked()

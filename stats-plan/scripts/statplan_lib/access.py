@@ -8,6 +8,14 @@ import pathlib
 from .store import ACOLS, NA, PlanError, Project, now, write
 
 
+def separator(path):
+    """What separates the columns of a text file. A .txt file can use either, so its header decides."""
+    if path.suffix.lower() != ".txt":
+        return "\t" if path.suffix.lower() == ".tsv" else ","
+    with open(path, encoding="utf-8-sig") as f:
+        return "\t" if "\t" in f.readline() else ","
+
+
 def read_file(path):
     """A data file as a pandas table. Stata and SAS files keep their raw codes, so nothing depends on value labels."""
     import pandas as pd
@@ -17,8 +25,8 @@ def read_file(path):
         return pd.read_stata(path, convert_categoricals=False)
     if kind in (".sas7bdat", ".xpt"):
         return pd.read_sas(path, encoding="infer" if kind == ".sas7bdat" else "utf-8")
-    if kind == ".tsv":
-        return pd.read_csv(path, sep="\t")
+    if kind in (".tsv", ".txt"):
+        return pd.read_csv(path, sep=separator(path))
     return {".parquet": pd.read_parquet, ".xlsx": pd.read_excel, ".xls": pd.read_excel}.get(
         kind, pd.read_csv
     )(path)
@@ -42,7 +50,17 @@ def _hides(P, item):
     if "=" not in h:
         return None
     c, v = h.split("=", 1)
-    return c.strip(), {x.strip() for x in v.split(",") if x.strip()}
+    return c.strip(), {_code(x) for x in v.split(",") if x.strip()}
+
+
+def _code(v):
+    """A code as text. 19, 19.0 and "019" are the same: pandas turns whole numbers into 19.0 when any are missing."""
+    t = str(v).strip()
+    try:
+        x = float(t)
+    except ValueError:
+        return t
+    return str(int(x)) if x.is_integer() else str(x)
 
 
 def _log_access(P, item, outcome, why, sha):
@@ -119,7 +137,7 @@ def load(item, outcome=False, why="", part=None):
     ex = _explore_rows(df, *sp0) if sp0 and (part or (outcome and has) or sp0[1] in df) else None
     mode, _ = _gate(P, item, has or (["rows"] if hd else []), outcome, why, part, sha)
     if mode == "hidden" and hd:
-        keep = ~df[hd[0]].astype(str).isin(hd[1])
+        keep = ~df[hd[0]].map(_code).isin(hd[1])
         df = df[keep].reset_index(drop=True)
         ex = ex[keep.to_numpy()].reset_index(drop=True) if ex is not None else None
     if mode == "explore":
@@ -157,7 +175,7 @@ def _table(P, item):
             f"{item}: {d['file']} is missing. Planned fallback: {d.get('fallback') or 'none'}. If you use it or anything else, edit plan.md and record it with `statplan.py amend --type data`."
         )
     with open(path, newline="", encoding="utf-8-sig") as f:
-        q = csv.DictReader(f, delimiter="," if path.suffix == ".csv" else "\t")
+        q = csv.DictReader(f, delimiter=separator(path))
         R = list(q)
         return list(q.fieldnames), R, hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 
@@ -231,9 +249,11 @@ def write_data(item, outcome=False, why="", explore=False, out=None, blank_missi
             )
         ex = [_in_explore(r[sp_[1]], sp_[0]) for r in R]
     hd = _hides(P, item)
+    if hd and hd[0] not in cols:
+        raise PlanError(f"{item} hides rows by '{hd[0]}', which isn't in the file.")
     mode, _ = _gate(P, item, has or (["rows"] if hd else []), outcome, why, part, sha)
     if mode == "hidden" and hd:
-        k = [r[hd[0]] not in hd[1] for r in R]
+        k = [_code(r[hd[0]]) not in hd[1] for r in R]
         ex = [e for e, q in zip(ex, k) if q] if ex else ex
         R = [r for r, q in zip(R, k) if q]
     if mode == "explore":

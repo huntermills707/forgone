@@ -5,7 +5,7 @@ import math
 import pathlib
 import re
 
-from .access import read_file
+from .access import read_file, separator
 from .store import NA, PlanError
 
 
@@ -66,7 +66,7 @@ def cmd_qa(a):
         raise PlanError(f"{f} doesn't exist.")
     if f.suffix in (".csv", ".tsv", ".txt"):
         with open(f, newline="", encoding="utf-8-sig") as h:
-            q = csv.DictReader(h, delimiter="," if f.suffix == ".csv" else "\t", restkey="__extra__")
+            q = csv.DictReader(h, delimiter=separator(f), restkey="__extra__")
             R = list(q)
             cols = list(q.fieldnames or [])
         ragged = sum("__extra__" in r or None in r.values() for r in R)
