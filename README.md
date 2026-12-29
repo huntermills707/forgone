@@ -39,7 +39,7 @@ It was tested on four simulated datasets, each hiding one main flaw. Each model 
 | Sonnet 5.6 | 8 of 8 | 3 of 8 |
 | Haiku 5.5 | 6 of 8 | 1 of 8 |
 
-It isn't free: runs with the skill processed about 3 times the tokens with Opus and Sonnet, and 9 times with Haiku, mostly by rereading cached context ([breakdown](evaluation/#tokens)). The final intervals contained the truth about equally often either way, so the gain is in sounder models and more open reporting, not in more accurate answers. The skill was improved afterwards where it had failed.
+It isn't free: runs with the skill processed about 3 times the tokens with Opus and Sonnet, and 9 times with Haiku, mostly by rereading cached context. The final intervals contained the truth about equally often either way, so the gain is in sounder models and more open reporting, not in more accurate answers. The skill was improved afterwards where it had failed.
 
 **To recreate it,** give fresh agents the same data and question, with and without the skill, then have the reports graded by someone who doesn't know which is which. The [evaluation](evaluation/) has the data, the requests, the commands and the limits. Models are updated regularly and don't give the same answer twice, so expect different numbers.
 

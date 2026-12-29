@@ -19,23 +19,9 @@
 
 The bar was a lead of 3 out of 8 for a model. All three met it, Opus only just, which the protocol calls weak evidence.
 
-## Tokens
-
-Totals for the 8 runs in each group, counted from the agents' logs:
-
-| Model | Skill | Processed in all | Written by the model | Average per run, in all / written | Average context at the end |
-|---|---|---|---|---|---|
-| Opus | with | 6.8M | 225k | 850k / 28k | 97k |
-| | without | 2.4M | 77k | 300k / 10k | 47k |
-| Sonnet | with | 11.1M | 245k | 1.4M / 31k | 104k |
-| | without | 3.3M | 100k | 410k / 13k | 51k |
-| Haiku | with | 24.6M | 563k | 3.1M / 70k | 135k |
-| | without | 2.7M | 87k | 340k / 11k | 44k |
-
-With the skill, that is about 3 times as many tokens for Opus and Sonnet, and 9 times for Haiku, which took many more steps. About 90% of the total is the context being reread from the cache at each step, which is billed at a much lower rate. Counting only what the model wrote, it is about 2.5 to 3 times for Opus and Sonnet, and 6.5 times for Haiku.
-
 ## Limits
 
+- **It costs more.** Runs with the skill processed about 3 times the tokens with Opus and Sonnet, and 9 times with Haiku, mostly by rereading cached context
 - **The answers themselves were hardly better.** The main interval contained the truth in 22 of 24 reports with the skill and 23 of 24 without. The gain was in sounder models, and in saying what was chosen after seeing results (24 of 24 against 17 of 24)
 - **It didn't win on `knee`,** the only dataset that wasn't used while improving the skill
 - **A success needed the flaw to be named.** Three Opus asthma reports (two without the skill, one with) and one Sonnet report without it fitted the age curve but never said so, and count as misses. Counting only whether it was dealt with, and including that Sonnet run, the totals are 22 and 11, and Opus leads 8 to 6. This count was added after seeing the grades
@@ -52,7 +38,7 @@ Four new Haiku runs on fresh data with the same kind of flaw (`knee2`) all found
 
 **Expect different numbers.** The models are updated regularly, names like `opus` move to newer versions, and the same model gives different answers to the same request. With 8 runs per model each way, a difference of one or two can be chance. These results are from December 2026, with Opus 5.6, Sonnet 5.6 and Haiku 5.5. Look for the pattern, not the exact counts.
 
-You need git, [Claude Code](https://code.claude.com/docs), and Python with pandas, scipy, statsmodels, lifelines and matplotlib. The commands below are for bash. All 48 runs processed about 51 million tokens, mostly cached, and wrote 1.3 million, before grading. See *Tokens* for each model.
+You need git, [Claude Code](https://code.claude.com/docs), and Python with pandas, scipy, statsmodels, lifelines and matplotlib. The commands below are for bash. All 48 runs processed about 51 million tokens, mostly cached, and wrote 1.3 million, before grading.
 
 **1. Set up a folder for each run,** outside this repository, so the agent can't come across the true values. Run this from the root of the repository:
 
