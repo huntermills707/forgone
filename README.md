@@ -2,6 +2,22 @@
 
 A [Claude skill](https://code.claude.com/docs/en/skills) for planning, validating, running and reporting a statistical analysis of data you already have. The plan is locked before the outcome is opened, and every later change is recorded with its reason and what had already been seen.
 
+## The idea
+
+This project brings spec-driven design, as practiced in software with tools such as [OpenSpec](https://github.com/Fission-AI/OpenSpec), to this kind of statistical analysis. In spec-driven design, people and AI agree on a written spec before any code is written, and changes go through the spec first. Here, the analysis plan is the spec:
+
+| Spec-driven design | Here |
+|---|---|
+| Agree on the spec before writing code | Lock `plan.md` before opening the outcome |
+| Propose a change to the spec, then implement it | Amend the plan, then rerun the analysis |
+| Check the code against the spec | Check the logged results and the report against the plan |
+
+Statistics adds one concern: a plan changed after seeing the results can be bent to fit them. So each amendment also records what had already been seen, and a late change usually makes the result exploratory.
+
+OpenSpec isn't required. If your project uses it, `init --openspec` adds a matching schema.
+
+## Scope
+
 It is for inference: estimating an effect or testing a hypothesis. It doesn't cover predictive modeling, or designing a new study (sample size, randomization).
 
 ## How it works
