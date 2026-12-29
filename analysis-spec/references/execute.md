@@ -1,13 +1,13 @@
 # Execute
 
-1. **Look at the data first,** with the list below. Compare with D1. If they differ, amend now, while it is free. Don't relate the outcome to the exposure or a predictor before the plan is committed.
+1. **Look at the data first,** with the list below. Compare with D1. If they differ, amend now, while it is free. Don't relate the outcome to the exposure or a predictor before the plan is committed, with one exception: checking that the outcome was **recorded** the same way everywhere, with the exposure groups pooled. Never print the outcome by site and group together.
 2. **Prepare** in code, never by hand in the file. Count rows before and after every join and exclusion.
 3. **Try the code on fake data** with a known, strong effect, coded like the real data (same labels and types). It catches flipped events, swapped reference groups, wrong scales and forgotten offsets. Include **every fallback,** on data with the problem that would trigger it. Then compare the code with each item of the plan, checks included: a mismatch is free to fix now. For small samples, few clusters, bootstraps or several chained steps, simulate a few hundred datasets, with and without an effect: is the estimate centered on the truth, and do 95% intervals cover it about 95% of the time? See *Reading a simulation*.
 4. **Fit** what M1 says, with every option that affects the number set explicitly. Fix seeds.
 5. **Record** every fit on the real outcome in `results.csv`, including failed and unplanned ones: plan id, commit, planned or not, n, estimate, interval, p, scale, validated or not, note. A set of refits (bootstrap, leave-one-out) is one row. Have the code write the rows, with the diagnostic and sensitivity numbers the report will quote, such as dispersion or an E-value. "Validated" starts as "not yet", and is filled in after validation. The commit stays the one the fit ran from.
 6. **Save the software versions** in the language's usual lock file, or the session information.
 7. **Keep what validation needs:** residuals, fitted values, the rows used.
-8. Tick the task in `plan.md`, and validate before interpreting the estimate.
+8. Tick the task in `plan.md`, and validate before interpreting the estimate. Validate the main model **before running the sensitivity analyses:** they show what each possible repair would do to the answer, and the repair should be chosen without knowing that.
 
 If the plan turns out to be wrong or impossible, stop and amend. Don't quietly work around it.
 
@@ -18,6 +18,7 @@ If the plan turns out to be wrong or impossible, stop and amend. Don't quietly w
 - Values piled up at one number or at the edge of the range: a cap, a default, a detection limit
 - Dates in several formats, or day and month in doubt. Outcomes dated before exposures
 - One category written several ways, mixed units, numbers stored as text
+- **One site, batch, rater or period unlike the rest.** For each, look at the outcome's average and spread, and how it relates to its own baseline or another strong predictor. A slope that reverses in one site suggests a scale entered upside down, though every value is in range and the overall distribution looks normal
 - Claimed randomization: are the groups alike on everything recorded beforehand?
 
 ## Choices in preparation

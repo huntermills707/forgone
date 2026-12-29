@@ -82,6 +82,7 @@ Look for the cause in this order, since earlier problems imitate later ones: **w
 | Hazards not proportional, covariate | Stratify on it | Yes |
 | Hazards not proportional, **exposure** | Report it as an average, with the effect by period | Survival time instead is a **new** question |
 | Autocorrelation | Model it | Yes |
+| One site or batch differs in level or slope | Suspect how it was recorded. Correct or leave out the whole site, and show both | Yes, if chosen without looking at the exposure |
 | One influential point | Check the record. Report with and without | Yes |
 
 If the plan has a fallback for this, use it: no amendment is needed. Otherwise go to `amend.md`. Either way, **validate the new model too.**

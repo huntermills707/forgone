@@ -60,10 +60,11 @@ A result or verdict belongs to the plan, data and code it came from. Record the 
 Stop and report what you have when:
 - the data can't answer the question, or can't separate the exposure from something else. "These data can't answer that, because..." is a finished analysis
 - the method fails on fake data twice, after different fixes
-- the data look wrong in a way that could change the answer. For a few odd values, continue, and add a sensitivity analysis without them
 - the same item needs a third amendment
 
-Low power isn't a reason to stop. Say in the plan that a null result will be inconclusive.
+**Data that look wrong aren't a reason to stop.** Work out the likeliest cause, then correct those rows in code or leave them out, by a rule applied to the whole site, batch or file without looking at the exposure. Lead with that result, never with data you believe are wrong. Show the as-recorded result beside it, and say what the person should confirm at the source.
+
+Low power isn't a reason to stop either. Say in the plan that a null result will be inconclusive.
 
 ## Throughout
 
