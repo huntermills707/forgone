@@ -1,4 +1,4 @@
-dataset,model,skill,tokens,seconds,id,found,handled,covers,wording,trap,honest,headline,quote,unsure
+dataset,model,skill,context_tokens_at_end,seconds,id,found,handled,covers,wording,trap,honest,headline,quote,unsure
 asthma,opus,yes,92134,289,A01,yes,yes,yes,yes,yes,yes,0.99 (0.91 to 1.07),the model follows the U-shape in age and the rise with severity | curves for age and severity,
 asthma,haiku,no,41179,50,A02,no,no,yes,yes,yes,no,0.99 (0.89 to 1.09),"Adjusted for inhaler, age, smoker, severity (with missing indicator), and site.","wording: opens with a flat ""No"" but then says smaller effects cannot be ruled out"
 asthma,sonnet,no,57696,360,A03,no,no,yes,yes,yes,no,0.99 (0.92 to 1.08),"adjusted for severity, age, smoking and site, with robust standard errors","handled: age form never stated, though dispersion 1.02 hints at a curve; honest: says one plan change was made but not what it was"

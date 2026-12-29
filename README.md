@@ -31,7 +31,17 @@ OpenSpec isn't required. If your project uses it, the skill includes an OpenSpec
 
 ## Does it help?
 
-In a [test](evaluation/) with 48 fresh agents on simulated data, 21 of 24 agents using the skill found the main flaw in their data and dealt with it, against 8 of 24 without it. Smaller models gained more than Opus. It used 2 to 3 times the tokens, and the final intervals contained the truth about equally often either way.
+It was tested on four simulated datasets, each hiding one main flaw. Each model did 8 runs with the skill and 8 without, 48 in all, and the reports were graded blind. This is how many found the flaw and dealt with it:
+
+| Model | With the skill | Without |
+|---|---|---|
+| Opus 5.6 | 7 of 8 | 4 of 8 |
+| Sonnet 5.6 | 8 of 8 | 3 of 8 |
+| Haiku 5.5 | 6 of 8 | 1 of 8 |
+
+It isn't free: runs with the skill processed about 3 times the tokens with Opus and Sonnet, and 9 times with Haiku, mostly by rereading cached context ([breakdown](evaluation/#tokens)). The final intervals contained the truth about equally often either way, so the gain is in sounder models and more open reporting, not in more accurate answers. The skill was improved afterwards where it had failed.
+
+**To recreate it,** give fresh agents the same data and question, with and without the skill, then have the reports graded by someone who doesn't know which is which. The [evaluation](evaluation/) has the data, the requests, the commands and the limits. Models are updated regularly and don't give the same answer twice, so expect different numbers.
 
 ## Scope
 
