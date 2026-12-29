@@ -28,7 +28,7 @@ Checks: is the mean structure right (linearity)? Secondary: is the spread consta
 
 ## Consequences and fixes
 - Nonlinearity biases coefficients and predictions at any n. Add a spline or transform a predictor.
-- Unequal variance leaves OLS coefficients unbiased, but makes standard errors and prediction intervals wrong. Use robust (HC3) errors, weights, or a transformed outcome.
+- Unequal variance leaves OLS coefficients unbiased, but makes standard errors and prediction intervals wrong. Use robust (HC3) errors, weights, or a transformed outcome (a new question, so exploratory unless planned).
 
 ## The numbers beside it
 Smoother range in residual SDs, against the noise limit above. **Targeted test:** refit with a 3-4 df spline and compare (F or likelihood ratio). RESET says that something bends, but not what or where.

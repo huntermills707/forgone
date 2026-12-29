@@ -16,9 +16,10 @@
 | Correlation within person | Handled by robust errors, clustered on person | Always use them |
 | Follow-up ending is unrelated to event rate | Argue, death above all | Report both events |
 | Proportional effect | `schoenfeld` | Separate periods |
+| Functional form | `martingale` | Spline |
 
 **Traps**
-- **Hiding the event column doesn't hide the outcome:** each event starts a new row, so rows per person is the event count. Before the lock, count rows for everyone together, never by group
+- **Hiding the event column doesn't hide the outcome:** each event starts a new row, so rows per person is the event count. Before the plan is committed, count rows for everyone together, never by group
 - To check for a steady effect, split follow-up at one or two planned times and compare the ratios
 - Ordinary standard errors here are too small, sometimes badly
 - Adjusting for the number of earlier events removes part of the effect you want

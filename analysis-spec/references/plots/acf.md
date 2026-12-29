@@ -27,7 +27,7 @@ Absolute correlation at lag 1 or a seasonal lag: under 0.1 small, 0.1–0.3 mode
 - Data not in time order, or several subjects stacked together, make the plot meaningless.
 
 ## Consequences and fixes
-Positive correlation makes standard errors too small. For lag-1 correlation ρ in both predictor and error, the variance is understated by up to (1 + ρ²) / (1 − ρ²). Coefficients usually stay unbiased, except with a lagged outcome in the model. Use Newey-West errors, model the errors (GLS, ARIMA), or add the missing trend or season.
+Positive correlation makes standard errors too small. For lag-1 correlation ρ in both predictor and error, the variance is understated by up to (1 + ρ²) / (1 − ρ²). Coefficients usually stay unbiased, except with a lagged outcome in the model. Add the missing trend or season, then model the errors (GLS, ARIMA). Newey-West errors suit long series only: they are too small in short ones.
 
 ## The numbers beside it
 Correlation at lag 1 and the seasonal lag. Ljung-Box tests many lags together, Durbin-Watson only lag 1.

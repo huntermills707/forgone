@@ -26,7 +26,7 @@ SD ratio under 1.5 small, 1.5–3 moderate, over 3 large.
 - Points bunched near 0 at the bottom are normal.
 
 ## Consequences and fixes
-OLS coefficients stay unbiased. Standard errors, tests and especially prediction intervals are affected. Use robust (HC3) errors for inference, or weights, a variance model, or a log outcome when spread grows with the mean. Moderate changes rarely alter conclusions once robust errors are used.
+OLS coefficients stay unbiased. Standard errors, tests and especially prediction intervals are affected. Use robust (HC3) errors for inference, or weights, a variance model, or a log outcome when spread grows with the mean (a new question, so exploratory unless planned). Moderate changes rarely alter conclusions once robust errors are used.
 
 ## The numbers beside it
 Highest to lowest residual SD. Breusch-Pagan and White tests answer only "is it exactly constant?"

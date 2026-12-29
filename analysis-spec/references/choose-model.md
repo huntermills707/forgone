@@ -47,10 +47,10 @@ Load only the matching guide in `references/models/`.
 
 Put the winner in M, and the others beside it with one reason each. If a rejected model addresses a real doubt, make it an S item.
 
-## 5. What may data tell you before locking?
+## 5. What may data tell you before the plan is committed?
 - **Safe:** predictors, missingness, the outcome's overall distribution, the design, the exploration part
 - **Not safe:** fitting candidates to the outcome and picking one by its effect or p-value
-- **If you must let data choose** (such as Poisson or negative binomial), write the rule in the plan now: "negative binomial if dispersion exceeds 1.5"
+- **If you must let data choose** (such as Poisson or negative binomial), write the rule in the plan now: "negative binomial if dispersion exceeds 1.5, once the mean fits"
 
 ## Not covered
 Survey-weighted designs (R `survey`), spatial models, structural equation models, dose-response curves over many levels, genomics. Joint models of a marker and an event, states seen only at visits, and treatment that changes in continuous time. Several biases at once (`bias.md` takes them one by one). **Don't reach for the nearest ordinary regression instead:** for treatment over time it gives a clean-looking wrong answer. State the assumptions, and look up the method before writing the plan.

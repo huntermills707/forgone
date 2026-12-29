@@ -21,7 +21,7 @@ Three choices that prevent most bias:
 - **Compare with an alternative choice,** not with nothing, if there is one. People who get no treatment differ in more ways
 
 ## 2. Do the variables mean what they say?
-A column called `diabetes` may mean one billing code, ever. For the exposure, the outcome and the main confounders, write a V item: what it should **mean**, what it is **built from**, and **when it would be wrong**. If the file doesn't say, write "not documented". Then ask: is it wrong **equally often in both groups**? If one group is seen more often, more gets recorded.
+A column called `diabetes` may mean one billing code, ever. For the exposure, the outcome and the main confounders, write under Data: what it should **mean**, what it is **built from**, and **when it would be wrong**. If the file doesn't say, write "not documented". Then ask: is it wrong **equally often in both groups**? If one group is seen more often, more gets recorded.
 
 ## 3. What to adjust for: draw the causes
 Write arrows in the plan, one line each. A star marks something that isn't in the data:

@@ -13,15 +13,16 @@ Already known about these data:
 ## Data
 ### D1: source
 - File, one row per what, who is included, time zero
+- If the question is about an effect: the ideal trial against what these data allow (`design.md`)
 - How the exposure, outcome and key covariates are built, and when they would be wrong
-- Missing: what, why, and how it is handled
+- Missing: what, why, and how it is handled (if any, read `missing.md` first)
 
 ## Model
 ### M1: primary model for Q1
 - Formula or steps:
 - Why this model, and what was rejected:
 - Adjusts for, and why each:
-- Interval from:
+- Interval from (clusters or a bootstrap: `uncertainty.md`):
 
 ## Checks
 <!-- The acceptance criteria: one per assumption that matters. -->

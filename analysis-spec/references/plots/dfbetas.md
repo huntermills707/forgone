@@ -8,8 +8,8 @@ Checks: does one subject move a coefficient? Each value is the change in the coe
 
 This describes the sample you have, so skip the noise comparison.
 
-- Under 0.5: no clear problem
-- 0.5–1: mild
+- Under 0.3: no clear problem
+- 0.3–1: mild
 - Over 1: serious, because one subject moves the estimate by more than its own uncertainty
 
 Traps: the 2/√n line flags several subjects in most healthy datasets. A point that stands out *relative to the others* can still be tiny in absolute terms. Values larger early or late are normal, since risk sets change.

@@ -5,7 +5,7 @@
 | Assumption | Check | If it fails |
 |---|---|---|
 | Random effects match the design | Every repeated unit has a random intercept. Add a random slope if the effect of interest varies within units | Leaving out a needed slope makes intervals too narrow |
-| Residual spread and shape | `residuals-fitted`, `qq` | Transform, or allow the variance to differ |
+| Residual spread and shape | `residuals-fitted`, `qq` | Allow the variance to differ. Transforming the outcome changes the question |
 | Random effects roughly normal | `random-effects` | Matters little for the main effects |
 | Missing outcomes explained by observed ones | Argue. Compare those who drop out | Sensitivity analysis |
 | Cluster effects unrelated to predictors | Split the predictor into cluster mean and within-cluster part, and compare | Use the within-cluster part |

@@ -55,7 +55,7 @@ A **marginal structural model** ("per extra month on treatment") uses stabilized
 
 ## Traps
 - **History is more than the last value.** Leaving out values from two intervals back shifted g-computation by about 5% in our tests. Include earlier values and earlier treatment, or say why the last one is enough
-- **Poor overlap doesn't announce itself.** When treatment followed pain closely, weighting gave -3.0 for a true -4.0, with a tidy interval. Look at the largest weights before the lock, not after
+- **Poor overlap doesn't announce itself.** When treatment followed pain closely, weighting gave -3.0 for a true -4.0, with a tidy interval. Look at the largest weights before the plan is committed, not after
 - **Capping weights** is a choice: put the cap in the plan, and try another as S
 - Treatment that nobody ever stops: model the chances only where there was a choice
 - Don't include anything measured after the treatment in the same interval

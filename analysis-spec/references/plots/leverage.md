@@ -29,4 +29,4 @@ Refit without the point and report how the coefficients change. Check for a data
 Cook's distance, and above all the **change in the reported estimate** without that row or cluster, in standard errors. Python: `fit.get_influence()`. R: `influence.measures(fit)`, `dfbetas(fit)`.
 
 ## Lean on
-**Numbers.** Under about 0.3 standard errors of change, a strange-looking point doesn't matter for the answer. The **plot** catches two or three outliers that hide each other, and rows that share a cause.
+**Numbers.** Under about 0.3 standard errors of change, a strange-looking point doesn't matter for the answer. Search **every** row for the largest change: the largest residuals often aren't the most influential. The **plot** catches two or three outliers that hide each other, and rows that share a cause.

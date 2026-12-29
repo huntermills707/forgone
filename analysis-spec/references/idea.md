@@ -18,7 +18,7 @@ These are existing data, collected before the question was asked. So also settle
 ## 2. Generate hypotheses, and keep all of them
 Sources, strongest first: theory or mechanism, earlier studies, how the data came about, patterns in these data.
 
-For each idea write an H item: the **claim** (what we would see if true), the **why**, and the **rival** (the most likely other explanation, and what would tell them apart). An idea with no rival hasn't been thought through. An idea no result could contradict isn't a hypothesis.
+For each idea write down: the **claim** (what we would see if true), the **why**, and the **rival** (the most likely other explanation, and what would tell them apart). An idea with no rival hasn't been thought through. An idea no result could contradict isn't a hypothesis.
 
 Offer 3 to 6 candidates, including ones the person didn't mention. Useful prompts: What if the effect ran the other way? Who would it not work for? What else changed at the same time? What would a skeptic say?
 

@@ -1,6 +1,6 @@
 # Meta-analysis
 
-**Use when** combining effect estimates from several independent studies. The search and inclusion rules matter more than the model. Put them in the plan as D and E items.
+**Use when** combining effect estimates from several independent studies. The search and inclusion rules matter more than the model. Put them in the plan under Data.
 
 | Assumption | Check | If it fails |
 |---|---|---|

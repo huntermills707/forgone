@@ -24,7 +24,7 @@ Work out from the project which phase it is in, and continue there. If the perso
 | **Amend** | Change the plan because something failed or turned out different, then execute and validate again | An entry in `plan.md`, committed | `amend.md` |
 | **Report** | Answer each question, with the evidence that the model can be believed | The report | below |
 
-Guides are in `references/`. Load only what the current step needs. Others, when they apply: `missing.md`, `uncertainty.md` (clusters, bootstrap), `postprocessing.md` (the answer isn't a coefficient), `subgroups.md`, `bias.md`.
+Guides are in `references/`. Load only what the current step needs. **Read these when they apply:** `missing.md` (any missing values), `uncertainty.md` (repeated rows, clusters, bootstrap), `bias.md` (an effect without randomization), `postprocessing.md` (the answer isn't a coefficient), `subgroups.md`.
 
 ## Validation is the core
 
@@ -32,8 +32,8 @@ A fit isn't a result until its assumptions have been checked. For every check in
 
 1. **Look at the plot.** Open the image, and say what it shows and where.
 2. **Read the numbers** beside it: how large is the departure, and how large would noise be at this n?
-3. **Decide:** holds, mild, serious or can't tell. Write it in `validation.md` with the figure.
-4. **Act.** Serious means the planned fallback, or an amendment. Mild means saying what it does to the answer.
+3. **Decide** by the plan's `Fails if`: holds, mild, serious or can't tell. Write it in `validation.md` with the figure.
+4. **Act.** Serious means the planned fallback, or an amendment. Mild means reporting it as a limitation. Choose the repair before seeing what it does to the estimate.
 
 Never report from a p-value or a summary table alone, and never call a plot fine without opening it.
 
@@ -53,7 +53,7 @@ Finally, compare the report with `plan.md`, `results.csv` and `validation.md`. E
 
 ## Stale results
 
-A result or verdict belongs to the plan, data and code it came from. Record the commit with each, and commit before running. When any of those change, whatever depends on them is out of date until it is run and validated again.
+A result or verdict belongs to the plan, data and code it came from. Record the commit with each, and commit before running. When its plan item, its data or the code that produced it changes, it is out of date until it is run and validated again. Unrelated edits don't matter.
 
 ## Working alone
 

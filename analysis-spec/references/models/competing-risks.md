@@ -17,6 +17,7 @@ If people can come back from the first event (discharged, readmitted), use `mult
 | Clear time zero | Argue | See `cox` |
 | Real censoring (end of study, lost) uninformative | Argue | Weighting |
 | Proportional hazards, for **each** event | `schoenfeld`, once per event type | Separate periods, or report cumulative incidence at fixed times |
+| Functional form | `martingale`, once per event type | Spline |
 | Both events analyzed | Two models, both in the plan | |
 
 The two event types don't have to be independent for these interpretations. They would if you wanted the risk "if nobody died", which the data can't show.

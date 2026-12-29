@@ -38,7 +38,7 @@ If the covariate's units are unknown, compare the change with the average beta: 
 - **Printed p-values.** With thousands of events a tiny drift gives p < 0.001. With 40, a large one can give p = 0.3.
 
 ## Consequences and fixes
-The single hazard ratio becomes a follow-up-dependent average, which hides a change of direction. For mild drift, report it as an average effect with that caveat. For serious drift, use a time-varying effect, split follow-up, stratify on a nuisance covariate, or report restricted mean survival time.
+The single hazard ratio becomes a follow-up-dependent average, which hides a change of direction. For mild drift, report it as an average effect with that caveat. For serious drift, use a time-varying effect, split follow-up, stratify on a nuisance covariate, or report restricted mean survival time (a new question, so exploratory unless planned).
 
 ## The numbers beside it
 Change in the log hazard ratio over follow-up. **Targeted test:** hazard ratio before and after one planned time. `cox.zph` p-values depend on the number of events.

@@ -13,7 +13,7 @@
 | Sensitivity to the learner | Repeat with a very different learner, as an S item | Report the range |
 | Learners predict well enough | Out-of-fold error against a linear model | Another learner, tuned on **prediction** error, never on the effect |
 
-**Always validate by simulation.** Put the learners, folds, repeats and seed in the plan. `prepare`: anything learned from data (scaling, selection, imputation) goes inside the folds.
+**Always validate by simulation.** Put the learners, folds, repeats and seed in the plan. Anything learned from data (scaling, selection, imputation) goes inside the folds.
 
 If the effect may differ between people and the exposure is 0/1, use the doubly robust (AIPW) version, which targets the average effect in everyone.
 

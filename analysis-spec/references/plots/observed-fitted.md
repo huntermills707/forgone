@@ -6,7 +6,7 @@ Checks: does the model get the average right everywhere it matters? Works for **
 
 ## Read it
 1. **Along each numeric predictor:** dots are observed means in bins, the dashed line is the model, the red line is the observed trend. Look for a shape: both lines should bend together.
-2. **By group:** black dots are observed, red dashes fitted. A group in the model's own terms always fits, so choose groups the model **doesn't** contain: exposure by visit, exposure by sex, site.
+2. **By group:** black dots are observed, red dashes fitted. A group in the model's own terms always fits, so choose groups the model **doesn't** contain: exposure by visit, exposure by sex, or site when it isn't a term. A check that can't fail is no evidence.
 3. **One end or one group?** A gap across the whole range means a wrong shape. A gap in one group means a missing term.
 
 ## Noise
